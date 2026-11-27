@@ -1,0 +1,10 @@
+{
+  "name": "Treino de Álgebra",
+  "short_name": "Álgebra",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f3ff",
+  "theme_color": "#6d4cf6",
+  "lang": "pt-BR"
+}
