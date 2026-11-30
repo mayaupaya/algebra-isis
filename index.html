@@ -346,7 +346,7 @@ const CHAPTERS = {
   11:{grp:"anual",label:"Cap. 11",name:"Números Decimais e Porcentagem"}
 };
 const GROUPS={
-  trim:{title:"Recuperação trimestral",sub:"AV1 e AV2 do 3º trimestre · provas em 1 e 2/12",exam:new Date(2026,11,1),last:new Date(2026,11,1,23,59)},
+  trim:{title:"Recuperação trimestral",sub:"AV1 e AV2 do 3º trimestre · prova na quarta, 2/12",exam:new Date(2026,11,2),last:new Date(2026,11,1,23,59)},
   anual:{title:"Recuperação anual",sub:"Lista de revisão · prova de Álgebra prevista para 10/12",exam:new Date(2026,11,10),last:new Date(2026,11,9,23,59)}
 };
 const IC={
@@ -999,7 +999,7 @@ function check(q,raw){
    ============================================================ */
 /* começo do zero (uma vez por versão): apaga progresso, rabiscos e instruções vistas; o tema fica */
 try{if(localStorage.getItem("alg6:reset")!=="2"){Object.keys(localStorage).filter(k=>k.startsWith("alg6:")&&k!=="alg6:theme"&&k!=="alg6:reset").forEach(k=>localStorage.removeItem(k));localStorage.setItem("alg6:reset","2");}}catch(e){}
-const VERSAO="v45";
+const VERSAO="v46";
 const ARMAZENA=(()=>{try{localStorage.setItem("alg6:t","1");const ok=localStorage.getItem("alg6:t")==="1";localStorage.removeItem("alg6:t");return ok;}catch(e){return false;}})();
 const KEY="alg6:v1";
 let S={q:{}};
@@ -1037,7 +1037,7 @@ function hojeConta(){S.day=S.day&&S.day.d===today()?S.day:{d:today(),n:0};return
 function aviso(txt){document.querySelectorAll(".aviso").forEach(e=>e.remove());const d=document.createElement("div");d.className="aviso";d.setAttribute("role","status");d.textContent=txt;document.body.appendChild(d);setTimeout(()=>d.remove(),3500);}
 function saudacao(){const h=new Date().getHours();return h<12?"Bom dia":h<18?"Boa tarde":"Boa noite";}
 const today=()=>new Date().toDateString();
-const activeGrp=()=>NOW()<=GROUPS.trim.last?"trim":"anual";
+const activeGrp=()=>"trim"; // ela não ficou para a anual de Álgebra
 function chStats(c){const l=inCh(c);let g=0,b=0;l.forEach(q=>{const x=S.q[q.id];if(!x)return;if(mastered(q.id))g++;else if(x.s==="bad"||x.seen)b++;});return{total:l.length,g,b};}
 const EXAM=new Date(2026,11,10), LAST=new Date(2026,11,9,23,59);
 function daysTo(d){return Math.max(0,Math.ceil((d-new Date())/864e5));}
@@ -1225,7 +1225,7 @@ function home(){
   const left=gs.total-gs.done, dleft=Math.max(1,daysTo(G.last)), goal=Math.max(META,Math.ceil(left/dleft));
   const toReview=Q.filter(q=>{const x=S.q[q.id];return x&&(x.s==="bad"||x.seen);}).length;
   const dExam=daysTo(G.exam);
-  const order=ag==="trim"?["trim","anual"]:["anual","trim"];
+  const order=["trim"];
   const hj=hojeConta().n, seq=sequencia(), nv=nivelXP(), prox=proximoTema();
   const fala=hj>=goal?"Meta batida! Você é demais! 🎉":hj>0?`Faltam ${goal-hj} pra meta de hoje!`:seq?`${seq} ${seq===1?"dia":"dias"} seguidos! Bora manter?`:"Vamos começar pequeno?";
   const pose=hj>=goal?"festa":hj>0?"feliz":"normal";
