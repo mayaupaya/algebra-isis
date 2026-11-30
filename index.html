@@ -1051,12 +1051,15 @@ function check(q,raw){
    ============================================================ */
 /* começo do zero (uma vez por versão): apaga progresso, rabiscos e instruções vistas; o tema fica */
 try{if(localStorage.getItem("alg6:reset")!=="2"){Object.keys(localStorage).filter(k=>k.startsWith("alg6:")&&k!=="alg6:theme"&&k!=="alg6:reset").forEach(k=>localStorage.removeItem(k));localStorage.setItem("alg6:reset","2");}}catch(e){}
-const VERSAO="v47";
+const VERSAO="v48";
 const ARMAZENA=(()=>{try{localStorage.setItem("alg6:t","1");const ok=localStorage.getItem("alg6:t")==="1";localStorage.removeItem("alg6:t");return ok;}catch(e){return false;}})();
 const KEY="alg6:v1";
 let S={q:{}};
 try{const r=localStorage.getItem(KEY);if(r)S=JSON.parse(r);if(!S.q)S.q={};}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+/* uma vez só: apaga o histórico de Inglês dos testes e refaz o XP só com a Álgebra */
+try{if(localStorage.getItem("alg6:enzero")!=="1"){if(S.en){delete S.en;let x=0;Object.values(S.g||{}).forEach(g=>{x+=(g.ok||0)*10;});Object.values(S.q||{}).forEach(q=>{if(q&&q.s==="ok")x+=10;});S.xp=x;}
+  localStorage.setItem("alg6:enzero","1");try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}}catch(e){}
 /* uma vez só: transforma o histórico que ela já tinha em XP (10 por acerto), para não começar do zero */
 if(S.xp===undefined){let x=0;Object.values(S.g||{}).forEach(g=>{x+=(g.ok||0)*10;});Object.values(S.q||{}).forEach(q=>{if(q&&q.s==="ok")x+=10;});S.xp=x;save();}
 const st=id=>S.q[id]||(S.q[id]={});
@@ -2044,9 +2047,23 @@ function montarPad(cv){
   const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];};
   const draw=()=>{ctx.clearRect(0,0,cv.width,cv.height);ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#1d1a3a";ctx.lineWidth=7;
     strokes.forEach(s=>{ctx.beginPath();s.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));if(s.length===1)ctx.lineTo(s[0][0]+.5,s[0][1]+.5);ctx.stroke();});};
-  cv.addEventListener("pointerdown",e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId);}catch(_){}cur=[pt(e)];strokes.push(cur);draw();});
-  cv.addEventListener("pointermove",e=>{if(!cur)return;e.preventDefault();const evs=(e.getCoalescedEvents&&e.getCoalescedEvents())||[];for(const ev of (evs.length?evs:[e]))cur.push(pt(ev));draw();});
-  const end=()=>{cur=null;};cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
+  // igual ao caderno da Álgebra: a caneta escreve; dois dedos tocando juntos desfazem; a mão apoiada é ignorada
+  const toques=new Map();let gesto=null,ultCaneta=0;
+  const desfazer=()=>{if(!strokes.length)return;strokes.pop();draw();aviso("↶ Desfeito");};
+  cv.addEventListener("pointerdown",e=>{
+    if(e.pointerType==="touch"){e.preventDefault();
+      if(cur||Date.now()-ultCaneta<350||(e.width||0)>75||(e.height||0)>75)return;
+      toques.set(e.pointerId,{x:e.clientX,y:e.clientY,t:Date.now()});
+      if(toques.size===2){const[a,b]=[...toques.values()];gesto=Math.abs(a.t-b.t)<300?{t:Math.max(a.t,b.t),mexeu:false}:null;}else if(toques.size>2)gesto=null;
+      return;}
+    ultCaneta=Date.now();e.preventDefault();try{cv.setPointerCapture(e.pointerId);}catch(_){}cur=[pt(e)];strokes.push(cur);draw();});
+  cv.addEventListener("pointermove",e=>{
+    if(e.pointerType==="touch"){const T=toques.get(e.pointerId);if(T&&gesto&&Math.hypot(e.clientX-T.x,e.clientY-T.y)>14)gesto.mexeu=true;return;}
+    ultCaneta=Date.now();if(!cur)return;e.preventDefault();const evs=(e.getCoalescedEvents&&e.getCoalescedEvents())||[];for(const ev of (evs.length?evs:[e]))cur.push(pt(ev));draw();});
+  const fimToque=e=>{const tinha=toques.size;if(!toques.delete(e.pointerId))return;
+    if(e.type==="pointerup"&&tinha===2&&gesto&&!gesto.mexeu&&Date.now()-gesto.t<600&&Date.now()-ultCaneta>350){gesto=null;desfazer();}
+    if(!toques.size)gesto=null;};
+  const end=e=>{if(e.pointerType==="touch")return fimToque(e);cur=null;};cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
   return{limpar:()=>{strokes=[];draw();},desfazer:()=>{strokes.pop();draw();},vazio:()=>!strokes.length,
     blob:()=>new Promise(res=>{const o=document.createElement("canvas");o.width=cv.width;o.height=cv.height;const c=o.getContext("2d");c.fillStyle="#fff";c.fillRect(0,0,o.width,o.height);c.drawImage(cv,0,0);o.toBlob(b=>res(b),"image/jpeg",.8);})};
 }
@@ -2057,7 +2074,7 @@ function questionEn(){
   const lacuna=(s,fill)=>esc(s).replace("____",`<span class="blank${fill?" fill":""}">${fill?esc(fill):"&nbsp;"}</span>`);
   const ui=q.kind==="mc"?`<div class="opts en-opts" role="radiogroup">${q.opts.map((o,i)=>`<button class="opt" role="radio" aria-checked="false" data-i="${i}"><span class="lt">${"ABCD"[i]}</span><span lang="en">${esc(o)}</span></button>`).join("")}</div>`
     :q.kind==="tiles"?`<div class="tl-ans" id="tlans" aria-label="Sua frase"><span class="tl-ph">Toque nas palavras abaixo</span></div><div class="tl-bank" id="tlbank">${q.tiles.map((w,i)=>`<button class="tl" data-i="${i}" lang="en">${esc(w)}</button>`).join("")}</div>`
-    :`<div class="pad-wrap"><div class="pad-h">✍️ Escreva a resposta com a caneta</div><canvas id="pad" width="1200" height="240"></canvas>
+    :`<div class="pad-wrap"><div class="pad-h">✍️ Escreva a resposta com a caneta <span class="muted" style="font-weight:600">· errou? toque com dois dedos para desfazer</span></div><canvas id="pad" width="1200" height="240"></canvas>
         <div class="row"><button class="btn pri" id="padler">✨ Ler minha letra</button><button class="btn" id="paddesf">↶ Desfazer</button><button class="btn ghost" id="padlimpa">Apagar</button></div></div>
       <div class="ansrow"><input id="ans" type="text" lang="en" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="ou digite aqui"></div>`;
   app.innerHTML=`
