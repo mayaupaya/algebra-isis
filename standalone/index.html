@@ -334,6 +334,45 @@ sup{font-size:.65em;line-height:0}
 .no-cap{font-weight:800;color:var(--accent)!important;font-size:12px!important;text-transform:uppercase;letter-spacing:.05em}
 .no-lic{margin-top:4px;border:0;background:var(--accent-soft);color:var(--accent);font-weight:800;border-radius:99px;padding:4px 12px;font-size:14px}
 @media (max-width:700px){.hh{grid-template-columns:1fr}.hh-pi{margin-top:4px}.stats{grid-template-columns:1fr;margin:-30px 8px 16px}.fim-cards{grid-template-columns:1fr}.no-pi{display:none}.materias{grid-template-columns:1fr}.termo .tr{grid-template-columns:110px 1fr}.termo small{grid-column:1/-1}}
+/* ---------- celular ---------- */
+.mobile .nb,.mobile #ai,.mobile .tool.ask,.mobile #mats,.mobile #prev{display:none!important}
+.mobile .qgrid{grid-template-columns:1fr}
+.mobile .qcol{display:flex;position:static;max-height:none;overflow:visible}
+.papel{margin-top:12px;background:var(--mark);color:#3a2f00;border-radius:14px;padding:10px 14px;font-weight:700;font-size:16px}
+:root[data-theme="dark"] .papel{color:#ffe27a}
+.mobile body{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));padding-top:12px}
+.mobile.com-tabbar body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+.mobile .hh{padding:18px 18px 44px;border-radius:26px;grid-template-columns:1fr auto}
+.mobile .hh-hi{margin-top:30px;font-size:16px}.mobile .hh-name{font-size:36px}
+.mobile .hh-pi{margin-top:30px}.mobile .hh-pi svg{width:88px;height:auto}.mobile .bubble{font-size:13px;max-width:130px;padding:8px 10px}
+.mobile .cx{font-size:13px;padding:4px 10px}
+.mobile .hh .btn{min-height:34px;padding:4px 10px;font-size:13px}
+.mobile .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:-28px 6px 14px}
+.mobile .st{min-height:92px;padding:10px 6px;border-radius:20px}.mobile .st b{font-size:28px}.mobile .st b span{font-size:14px}
+.mobile .st small{font-size:10px}.mobile .st em{font-size:12px}
+.mobile .st-meta{flex-direction:column;text-align:center;gap:0}.mobile .st-meta svg{display:none}
+.mobile .cta .btn{flex:1 1 100%}
+.mobile h2.sec{font-size:22px}.mobile h2.sec .sub{display:block;margin:2px 0 0}
+.mobile .trilha{padding:40px 6px 24px;row-gap:28px;border-radius:26px}
+.mobile .no{width:78px;height:74px}.mobile .no-lb b{font-size:15px}.mobile .no-lb small{font-size:12px}
+.mobile .no-pi{left:calc(50% + 16px);top:-36px}.mobile .no-pi svg{width:50px}
+.mobile .materias{grid-template-columns:1fr}.mobile .mat{min-height:150px;padding:22px 20px}.mobile .mat b{font-size:32px}.mobile .mat-ic{width:56px;height:56px;font-size:26px;top:18px;left:18px;border-radius:18px}
+.mobile .en-sent{font-size:24px}.mobile .stmt{font-size:18px}.mobile .expr{font-size:24px}
+.mobile .top{gap:8px;margin-bottom:10px}.mobile .top .btn .lb{display:none}.mobile .top .chip{font-size:12px}
+.mobile .row .btn{flex:1 1 auto}
+.mobile .fim{padding:22px 16px}.mobile .fim h1{font-size:34px}.mobile .stars{font-size:44px}
+.mobile .guide{flex-direction:column;align-items:stretch}.mobile .guide li:nth-child(n+4){display:none}
+.mobile .licao .lic-head{flex-direction:column;text-align:center}.mobile .lic-t{font-size:15px}.mobile .termo .tr{grid-template-columns:96px 1fr}.mobile .termo small{grid-column:1/-1}
+.boas{max-width:520px;margin:6vh auto 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.boas-pi .pi{animation:flutua 3.2s ease-in-out infinite}
+.boas-bal{font-size:20px;max-width:340px;margin-bottom:6px}
+.boas-form{display:flex;flex-direction:column;gap:12px;width:100%;max-width:380px}
+.boas-form input{font:800 26px var(--f-display);text-align:center;padding:12px 16px;border:3px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink)}
+.boas-form input:focus{outline:none;border-color:var(--accent)}
+.tabbar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;justify-content:space-around;gap:6px;background:linear-gradient(135deg,#7b5cff,#5b3fe0);border-radius:28px;padding:8px;box-shadow:0 10px 30px rgba(60,30,160,.35)}
+.tabbar button{flex:1;border:0;background:transparent;color:rgba(255,255,255,.75);border-radius:20px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:12px;min-height:56px}
+.tabbar button b{font:800 22px/24px var(--f-display);height:24px}
+.tabbar button.on{background:rgba(255,255,255,.22);color:#fff}
 .socorro{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:80;background:#c8372b;color:#fff;padding:12px 16px;border-radius:16px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.3);font-weight:700}
 .socorro button{background:#fff;color:#c8372b;border:0;border-radius:12px;padding:10px 14px;font-weight:800;font-size:16px}
 .aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;max-width:min(560px,calc(100vw - 32px));background:var(--ink);color:var(--card);font-weight:800;padding:14px 18px;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.25);animation:av .25s ease-out}
@@ -446,7 +485,8 @@ const ICO={
   alert:'<path d="M12 4L2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.3v.2"/>',
   gauge:'<path d="M10 14.5V5a2 2 0 014 0v9.5a3.5 3.5 0 11-4 0z"/><path d="M12 10v6"/>',
   play:'<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',
-  undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/>'
+  undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/>',
+  home:'<path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h4.5v-5h3v5H18V9.5"/>'
 };
 function ico(n,s){s=s||20;return `<svg class="ico-s" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[n]||""}</svg>`;}
 const IC={
@@ -1099,7 +1139,10 @@ function check(q,raw){
    ============================================================ */
 /* começo do zero (uma vez por versão): apaga progresso, rabiscos e instruções vistas; o tema fica */
 try{if(localStorage.getItem("alg6:reset")!=="2"){Object.keys(localStorage).filter(k=>k.startsWith("alg6:")&&k!=="alg6:theme"&&k!=="alg6:reset").forEach(k=>localStorage.removeItem(k));localStorage.setItem("alg6:reset","2");}}catch(e){}
-const VERSAO="v49";
+const VERSAO="v51";
+/* celular: sem caderno digital (conta no caderno de papel), coluna única e barra de navegação embaixo */
+const MOBILE=(()=>{try{return /[?&]mobile=1/.test(location.search)||Math.min(screen.width||999,screen.height||999)<600;}catch(e){return false;}})();
+try{if(MOBILE)document.documentElement.classList.add("mobile");}catch(e){}
 const ARMAZENA=(()=>{try{localStorage.setItem("alg6:t","1");const ok=localStorage.getItem("alg6:t")==="1";localStorage.removeItem("alg6:t");return ok;}catch(e){return false;}})();
 const KEY="alg6:v1";
 let S={q:{}};
@@ -1117,7 +1160,11 @@ const inCh=c=>Q.filter(q=>q.ch===String(c));
 const inGrp=g=>Q.filter(q=>CHAPTERS[q.ch].grp===g);
 const qlabel=q=>q.gen?"Treino · "+q.tema:CHAPTERS[q.ch].label+" · Questão "+q.n;
 const NOW=()=>new Date();
-const NOME="Isis";
+const NOME_PADRAO=""; // no site público fica vazio (o build tira o nome)
+let NOME=(()=>{try{return localStorage.getItem("alg6:nome")||null;}catch(e){return null;}})();
+/* quem já tem progresso salvo (a aluna) não precisa digitar o nome */
+if(!NOME&&NOME_PADRAO&&(Object.keys(S.q||{}).length||Object.keys(S.g||{}).length)){NOME=NOME_PADRAO;try{localStorage.setItem("alg6:nome",NOME);}catch(e){}}
+
 let THEME="light";try{const t=localStorage.getItem("alg6:theme");if(t==="dark"||t==="light")THEME=t;}catch(e){}
 document.documentElement.setAttribute("data-theme",THEME);
 function themeBtn(){return `<button class="btn ghost" id="theme" aria-label="Trocar tema">${THEME==="dark"?ico("sun",18)+" Tema claro":ico("moon",18)+" Tema escuro"}</button>`;}
@@ -1131,7 +1178,7 @@ function beep(ok){if(!SOM)return;try{actx=actx||new (window.AudioContext||window
     o.connect(g).connect(actx.destination);o.start(t+d);o.stop(t+d+0.25);});
   // solta o áudio do iPad logo depois do som, para não picotar a voz do Pi
   clearTimeout(beep.t);beep.t=setTimeout(()=>{try{actx&&actx.state==="running"&&actx.suspend();}catch(e){}},700);}catch(e){}}
-function confete(el){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const r=el.getBoundingClientRect(),cols=["#2f5bea","#14804f","#ffb800","#d33a2c","#8a5cf6"];
+function confete(el){if(!el||!el.isConnected)return;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const r=el.getBoundingClientRect(),cols=["#2f5bea","#14804f","#ffb800","#d33a2c","#8a5cf6"];
   for(let i=0;i<22;i++){const c=document.createElement("i");c.className="cf";c.style.left=(r.left+r.width/2)+"px";c.style.top=(r.top+r.height/2+window.scrollY)+"px";
     c.style.background=cols[i%cols.length];c.style.setProperty("--dx",(Math.random()*260-130)+"px");c.style.setProperty("--dy",(-60-Math.random()*160)+"px");c.style.setProperty("--r",(Math.random()*540)+"deg");
     document.body.appendChild(c);setTimeout(()=>c.remove(),900);}}
@@ -1301,7 +1348,7 @@ let view={name:"materias"};
 function go(v){view=v;saveView();render();window.scrollTo(0,0);}
 /* lembra em que tela/questão ela estava, para voltar ao mesmo lugar depois de atualizar ou desligar */
 function saveView(){try{const v=view;let keep;
-  if(v.name==="fim")keep={name:"home"};
+  if(v.name==="fim"||v.name==="nome")keep={name:"materias"};
   else if(v.name==="enq"||v.name==="fimen"||v.name==="enlicao")keep={name:"en"};
   else if(v.name==="q"&&v.gen)keep={name:"q",gen:v.gen,noopt:v.noopt,back:v.back}; // contas geradas não ficam salvas: volta ao mesmo tema com conta nova
   else keep=v;
@@ -1338,7 +1385,7 @@ function home(){
   ${ARMAZENA?"":`<div class="fb bad" style="margin-bottom:12px"><b>Atenção:</b> o Safari não está guardando o progresso neste modo. Por isso tudo recomeça ao abrir de novo. Confira se a aba não é de <b>Navegação Privada</b> e abra o link de novo em uma aba normal.</div>`}
   <header class="hh">
     <div class="hh-tools"><button class="btn ghost" id="mats">← Matérias</button><button class="btn ghost" id="howto">Como funciona</button><button class="btn ghost" id="som" aria-label="Som">${SOM?ico("speaker",20):ico("mute",20)}</button>${themeBtn()}</div>
-    <div class="hh-txt"><div class="hh-hi">${saudacao()},</div><div class="hh-name">${NOME}!</div>
+    <div class="hh-txt"><div class="hh-hi">${saudacao()},</div><div class="hh-name">${esc(NOME||"")}!</div>
       <div class="hh-chips"><span class="cx">${ico("flame",18)} <b>${seq}</b> ${seq===1?"dia":"dias"}</span><span class="cx">${ico("star",18)} <b>${xpTotal()}</b> XP</span><span class="cx">${ico("medal",18)} Nível <b>${nv.n}</b></span></div>
       <div class="lvbar" title="${nv.resto} de 100 XP para o próximo nível"><i style="width:${nv.resto}%"></i></div></div>
     <div class="hh-pi"><div class="bubble">${fala}</div>${piSVG(pose,150)}</div>
@@ -1421,7 +1468,7 @@ function question(){
   </div>
   ${v.mis?`<div class="mbar" aria-label="Missão">${Array.from({length:MISSAO_N},(_,k)=>`<i class="${k<v.mis.n?"on":""}${k===v.mis.n?" cur":""}"></i>`).join("")}<span>Missão · ${THEMES[v.gen].name}</span></div>`:""}
   ${guideSeen()?"":`<div class="guide" id="guide"><div><b>Como funciona</b>
-    <ol><li>Leia a questão e faça a conta <b>no caderno</b>, com a caneta.</li><li>Escreva só o <b>resultado</b> no campo e toque em <b>Conferir</b>.</li><li><b>Dica</b> dá uma pista. <b>Ver a resposta</b> (olho) mostra a conta pronta, com o resultado. <b>Corrigir meu caderno</b> faz o Claude ler o que você escreveu e mostrar onde errou.</li><li>Ficou com dúvida? Toque em <b>Falar com o Pi</b>, no caderno. Ele explica (dá para falar e ouvir), mas a resposta quem descobre é você.</li><li>Errou no caderno? Toque com <b>dois dedos</b> juntos para desfazer.</li><li><b>Confira se o Scribble está desligado:</b> Ajustes &gt; Apple Pencil &gt; Scribble. Com ele ligado, alguns traços somem.</li></ol></div>
+    <ol><li>${MOBILE?"Leia a questão e faça a conta <b>no seu caderno de papel</b>.":"Leia a questão e faça a conta <b>no caderno</b>, com a caneta."}</li><li>Escreva só o <b>resultado</b> no campo e toque em <b>Conferir</b>.</li><li><b>Dica</b> dá uma pista. <b>Ver a resposta</b> (olho) mostra a conta pronta, com o resultado. <b>Corrigir meu caderno</b> faz o Claude ler o que você escreveu e mostrar onde errou.</li><li>Ficou com dúvida? Toque em <b>Falar com o Pi</b>, no caderno. Ele explica (dá para falar e ouvir), mas a resposta quem descobre é você.</li><li>Errou no caderno? Toque com <b>dois dedos</b> juntos para desfazer.</li><li><b>Confira se o Scribble está desligado:</b> Ajustes &gt; Apple Pencil &gt; Scribble. Com ele ligado, alguns traços somem.</li></ol></div>
     <button class="btn pri" id="gok">Entendi</button></div>`}
   <div class="qgrid">
     <div class="qcol">
@@ -1430,6 +1477,7 @@ function question(){
         ${q.vis?`<div class="vis">${q.vis}</div>`:""}
         ${q.expr?`<div class="expr">${fmt(q.expr)}</div>`:""}
         ${q.open?`<p class="muted" style="margin:10px 0 0;font-size:15px">Questão aberta: na prova vale o desenvolvimento. Faça todas as contas no caderno.</p>`:""}
+        ${MOBILE?`<div class="papel">${ico("pencil",18)} Faça a conta no seu <b>caderno de papel</b> e escreva só o resultado aqui embaixo.</div>`:""}
       </div>
       <div class="panel" style="padding:16px;display:flex;flex-direction:column;gap:10px">
         ${choice?`<div style="font-weight:800">${q.ans.t==="tf"?"Esse item está:":"Escolha a alternativa"}</div>
@@ -1453,8 +1501,8 @@ function question(){
   </div>`;
   bindTheme(app);
   const gk=app.querySelector("#gok");if(gk)gk.onclick=()=>{try{localStorage.setItem("alg6:guide2","1");}catch(e){}app.querySelector("#guide").remove();};
-  const nb=mountNotebook(app.querySelector("#nb"),inkId);
-  if(!v.sim)mountChat(app.querySelector("#nb"),q);
+  const nb=MOBILE?{hasInk:()=>false,sig:()=>"",toBlob:async()=>null}:mountNotebook(app.querySelector("#nb"),inkId);
+  if(!v.sim&&!MOBILE)mountChat(app.querySelector("#nb"),q);
   const fb=app.querySelector("#fb"),ans=app.querySelector("#ans");
   const fn=app.querySelector("#fn"),fd=app.querySelector("#fd");
   if(fn&&fd){const [a,b]=(ans.value||"").split("/");fn.value=a||"";fd.value=b||"";
@@ -1618,7 +1666,7 @@ function mountChat(nbHost,q){
     const texto=paraFala(t);
     falarIPad(texto,depois);};
 
-  // ---- ouvir a Isis ----
+  // ---- ouvir a aluna ----
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   let rec=null,modoConversa=false,silencios=0,dicaTeclado=false,tm=null;
   // no iPad o Safari não libera o microfone da página: usa o ditado do teclado (o microfone do teclado)
@@ -2019,20 +2067,22 @@ function materias(){
   ${ARMAZENA?"":`<div class="fb bad" style="margin-bottom:12px"><b>Atenção:</b> o Safari não está guardando o progresso neste modo. Confira se a aba não é de <b>Navegação Privada</b>.</div>`}
   <header class="hh">
     <div class="hh-tools"><button class="btn ghost" id="som" aria-label="Som">${SOM?ico("speaker",20):ico("mute",20)}</button>${themeBtn()}</div>
-    <div class="hh-txt"><div class="hh-hi">${saudacao()},</div><div class="hh-name">${NOME}!</div>
+    <div class="hh-txt"><div class="hh-hi">${saudacao()},</div><div class="hh-name">${esc(NOME||"")}!</div>
       <div class="hh-chips"><span class="cx">${ico("flame",18)} <b>${seq}</b> ${seq===1?"dia":"dias"}</span><span class="cx">${ico("star",18)} <b>${xpTotal()}</b> XP</span><span class="cx">${ico("medal",18)} Nível <b>${nv.n}</b></span><span class="cx">${ico("target",18)} Hoje <b>${Math.min(hj,META)}</b>/${META}</span></div>
       <div class="lvbar"><i style="width:${nv.resto}%"></i></div></div>
-    <div class="hh-pi"><div class="bubble">O que vamos estudar hoje?</div>${piSVG("feliz",150)}</div>
+    <div class="hh-pi"><div class="bubble">Olá, ${esc(NOME||"")}! O que vamos estudar hoje?</div>${piSVG("feliz",150)}</div>
   </header>
   <h2 class="sec" style="margin-top:26px">Escolha a matéria</h2>
   <div class="materias">
     <button class="mat mat-en" id="m-en"><span class="mat-badge">${ico("target",16)} Foco</span><span class="mat-ic">Aa</span><b>Inglês</b><small>${enC} de ${Object.keys(EN_TEMAS).length} fases · prova quarta, 2/12</small></button>
     <button class="mat mat-alg" id="m-alg"><span class="mat-ic">±</span><b>Álgebra</b><small>${algC} de ${Object.keys(THEMES).length} fases · prova quarta, 2/12</small></button>
   </div>
-  <p class="muted diag" style="margin:22px 0 0;font-size:13px">${VERSAO} · progresso ${ARMAZENA?"sendo guardado neste iPad "+ico("check",13):"NÃO está sendo guardado "+ico("alert",13)}</p>`;
+  <p style="margin:22px 0 0"><button class="btn ghost" id="trocanome">Não é ${esc(NOME||"")}? Trocar o nome</button></p>
+  <p class="muted diag" style="margin:12px 0 0;font-size:13px">${VERSAO} · progresso ${ARMAZENA?"sendo guardado neste iPad "+ico("check",13):"NÃO está sendo guardado "+ico("alert",13)}</p>`;
   bindTheme(app);
   app.querySelector("#som").onclick=()=>{SOM=!SOM;try{localStorage.setItem("alg6:som",SOM?"1":"0");}catch(e){}render();};
   app.querySelector("#m-alg").onclick=()=>go({name:"home"});
+  app.querySelector("#trocanome").onclick=()=>go({name:"nome"});
   app.querySelector("#m-en").onclick=()=>go({name:"en"});
 }
 
@@ -2053,7 +2103,7 @@ function homeEn(){
   app.innerHTML=`
   <header class="hh hh-en">
     <div class="hh-tools"><button class="btn ghost" id="mats">← Matérias</button><button class="btn ghost" id="som" aria-label="Som">${SOM?ico("speaker",20):ico("mute",20)}</button>${themeBtn()}</div>
-    <div class="hh-txt"><div class="hh-hi">Hi,</div><div class="hh-name">${NOME}!</div>
+    <div class="hh-txt"><div class="hh-hi">Hi,</div><div class="hh-name">${esc(NOME||"")}!</div>
       <div class="hh-chips"><span class="cx">${ico("flame",18)} <b>${seq}</b> ${seq===1?"dia":"dias"}</span><span class="cx">${ico("star",18)} <b>${xpTotal()}</b> XP</span><span class="cx">${ico("medal",18)} Nível <b>${nv.n}</b></span></div>
       <div class="lvbar"><i style="width:${nv.resto}%"></i></div></div>
     <div class="hh-pi"><div class="bubble">${fala}</div>${piSVG(hj>=META?"festa":"feliz",150)}</div>
@@ -2229,8 +2279,32 @@ function layoutTrilha(tr){
   try{new ResizeObserver(()=>requestAnimationFrame(aplicar)).observe(tr);}catch(e){}
 }
 
+function telaNome(){
+  app.innerHTML=`<div class="boas">
+    <div class="boas-pi">${piSVG("feliz",170)}</div>
+    <div class="bubble boas-bal">Oi! Eu sou o Pi. Qual é o seu nome?</div>
+    <form id="fnome" class="boas-form" autocomplete="off"><input id="inome" maxlength="20" placeholder="Seu nome" aria-label="Seu nome" value="${esc(NOME||"")}">
+      <button class="btn pri big" type="submit">${ico("play",18)} Começar</button></form>
+    <p class="muted" style="font-size:14px;margin-top:10px">Seu progresso fica guardado só neste aparelho.</p></div>`;
+  const f=app.querySelector("#fnome"),i=app.querySelector("#inome");setTimeout(()=>{try{i.focus();}catch(e){}},150);
+  f.onsubmit=e=>{e.preventDefault();const n=i.value.trim().replace(/\s+/g," ").slice(0,20);if(!n){i.focus();return;}
+    NOME=n.charAt(0).toUpperCase()+n.slice(1);try{localStorage.setItem("alg6:nome",NOME);}catch(e){}
+    go({name:"materias"});aviso("Olá, "+NOME+"! Vamos estudar?");};
+}
+function navMobile(){
+  if(!MOBILE)return;let n=document.querySelector(".tabbar");
+  if(!n){n=document.createElement("nav");n.className="tabbar";n.setAttribute("aria-label","Navegação");document.body.appendChild(n);}
+  const foco=["q","enq","enlicao","fim","fimen","nome"].includes(view.name);n.hidden=foco;document.documentElement.classList.toggle("com-tabbar",!foco);
+  const at=view.name==="materias"?"m":["en","enq","enlicao","fimen"].includes(view.name)?"en":"alg";
+  n.innerHTML=`<button data-go="materias" class="${at==="m"?"on":""}">${ico("home",24)}<span>Início</span></button>
+    <button data-go="home" class="${at==="alg"?"on":""}"><b>±</b><span>Álgebra</span></button>
+    <button data-go="en" class="${at==="en"?"on":""}"><b>Aa</b><span>Inglês</span></button>`;
+  n.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go({name:b.dataset.go}));
+}
 function render(){
-  if(view.name==="home")home();
+  if(!NOME&&view.name!=="nome")view={name:"nome"};
+  if(view.name==="nome")telaNome();
+  else if(view.name==="home")home();
   else if(view.name==="chapter")chapter(view.ch);
   else if(view.name==="q")question();
   else if(view.name==="fim")fimMissao();
@@ -2240,6 +2314,7 @@ function render(){
   else if(view.name==="enq")questionEn();
   else if(view.name==="fimen")fimMissaoEn();
   else materias();
+  navMobile();
 }
 restoreView();
 render();
