@@ -1,4 +1,4 @@
-<title>Treino de Álgebra</title>
+<title>Estudos com o Pi</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
@@ -358,6 +358,22 @@ sup{font-size:.65em;line-height:0}
 .boas-form{display:flex;flex-direction:column;gap:12px;width:100%;max-width:380px}
 .boas-form input{font:800 26px var(--f-display);text-align:center;padding:12px 16px;border:3px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink)}
 .boas-form input:focus{outline:none;border-color:var(--accent)}
+.pomo{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:44;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.mobile.com-tabbar .pomo{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.pomo-pill{display:flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:99px;padding:8px 14px;background:var(--card);color:var(--ink);box-shadow:0 8px 24px rgba(60,30,160,.18);font-weight:800;min-height:48px}
+.pomo-pill b{font:800 18px var(--f-display);font-variant-numeric:tabular-nums}.pomo-pill span{font-size:12px;color:var(--muted)}
+.pomo.rodando .pomo-pill{background:var(--accent);border-color:var(--accent);color:#fff}.pomo.rodando .pomo-pill span{color:rgba(255,255,255,.85)}
+.pomo.rodando.pausa .pomo-pill{background:var(--verde);border-color:var(--verde)}
+.pomo-panel{width:min(330px,calc(100vw - 28px));background:var(--card);border-radius:24px;padding:16px;box-shadow:0 14px 40px rgba(40,20,120,.28)}
+.pomo-h{display:flex;justify-content:space-between;align-items:center;font-size:18px}
+.pomo-x{border:0;background:var(--bg);border-radius:12px;width:38px;height:38px;font-weight:800}
+.pomo-t{font:800 58px/1 var(--f-display);text-align:center;margin:12px 0 10px;font-variant-numeric:tabular-nums}
+.pomo-bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}.pomo-bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.pomo.pausa .pomo-bar i{background:var(--verde)}
+.pomo-b{margin:14px 0 10px}.pomo-b .btn{flex:1}
+.pomo-d{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:700;font-size:14px}
+.pomo-hoje{margin-top:10px;font-weight:700}
+.pomo-dica{font-size:13px;margin:8px 0 0}
 .tabbar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;justify-content:space-around;gap:6px;background:linear-gradient(135deg,#7b5cff,#5b3fe0);border-radius:28px;padding:8px;box-shadow:0 10px 30px rgba(60,30,160,.35)}
 .tabbar button{flex:1;border:0;background:transparent;color:rgba(255,255,255,.75);border-radius:20px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:12px;min-height:56px}
 .tabbar button b{font:800 22px/24px var(--f-display);height:24px}
@@ -471,7 +487,9 @@ const ICO={
   gauge:'<path d="M10 14.5V5a2 2 0 014 0v9.5a3.5 3.5 0 11-4 0z"/><path d="M12 10v6"/>',
   play:'<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',
   undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/>',
-  home:'<path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h4.5v-5h3v5H18V9.5"/>'
+  home:'<path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h4.5v-5h3v5H18V9.5"/>',
+  clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4.2l2.6 2.4M9.5 2.8h5"/>',
+  pause:'<rect x="7" y="5.5" width="3.6" height="13" rx="1.2" fill="currentColor"/><rect x="13.4" y="5.5" width="3.6" height="13" rx="1.2" fill="currentColor"/>'
 };
 function ico(n,s){s=s||20;return `<svg class="ico-s" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[n]||""}</svg>`;}
 const IC={
@@ -1124,7 +1142,7 @@ function check(q,raw){
    ============================================================ */
 /* começo do zero (uma vez por versão): apaga progresso, rabiscos e instruções vistas; o tema fica */
 try{if(localStorage.getItem("alg6:reset")!=="2"){Object.keys(localStorage).filter(k=>k.startsWith("alg6:")&&k!=="alg6:theme"&&k!=="alg6:reset").forEach(k=>localStorage.removeItem(k));localStorage.setItem("alg6:reset","2");}}catch(e){}
-const VERSAO="v51";
+const VERSAO="v52";
 /* celular: sem caderno digital (conta no caderno de papel), coluna única e barra de navegação embaixo */
 const MOBILE=(()=>{try{return /[?&]mobile=1/.test(location.search)||Math.min(screen.width||999,screen.height||999)<600;}catch(e){return false;}})();
 try{if(MOBILE)document.documentElement.classList.add("mobile");}catch(e){}
@@ -1334,7 +1352,7 @@ function go(v){view=v;saveView();render();window.scrollTo(0,0);}
 /* lembra em que tela/questão ela estava, para voltar ao mesmo lugar depois de atualizar ou desligar */
 function saveView(){try{const v=view;let keep;
   if(v.name==="fim"||v.name==="nome")keep={name:"materias"};
-  else if(v.name==="enq"||v.name==="fimen"||v.name==="enlicao")keep={name:"en"};
+  else if(v.name==="enq"||v.name==="fimen"||v.name==="enlicao"||v.name==="fimsimen")keep={name:"en"};
   else if(v.name==="q"&&v.gen)keep={name:"q",gen:v.gen,noopt:v.noopt,back:v.back}; // contas geradas não ficam salvas: volta ao mesmo tema com conta nova
   else keep=v;
   localStorage.setItem("alg6:view",JSON.stringify(keep));}catch(e){}}
@@ -2053,7 +2071,7 @@ function materias(){
   <header class="hh">
     <div class="hh-tools"><button class="btn ghost" id="som" aria-label="Som">${SOM?ico("speaker",20):ico("mute",20)}</button>${themeBtn()}</div>
     <div class="hh-txt"><div class="hh-hi">${saudacao()},</div><div class="hh-name">${esc(NOME||"")}!</div>
-      <div class="hh-chips"><span class="cx">${ico("flame",18)} <b>${seq}</b> ${seq===1?"dia":"dias"}</span><span class="cx">${ico("star",18)} <b>${xpTotal()}</b> XP</span><span class="cx">${ico("medal",18)} Nível <b>${nv.n}</b></span><span class="cx">${ico("target",18)} Hoje <b>${Math.min(hj,META)}</b>/${META}</span></div>
+      <div class="hh-chips"><span class="cx">${ico("flame",18)} <b>${seq}</b> ${seq===1?"dia":"dias"}</span><span class="cx">${ico("star",18)} <b>${xpTotal()}</b> XP</span><span class="cx">${ico("medal",18)} Nível <b>${nv.n}</b></span><span class="cx">${ico("target",18)} Hoje <b>${Math.min(hj,META)}</b>/${META}</span><span class="cx">${ico("clock",18)} <b>${Math.floor(pHoje().s/60)}</b> min</span></div>
       <div class="lvbar"><i style="width:${nv.resto}%"></i></div></div>
     <div class="hh-pi"><div class="bubble">Olá, ${esc(NOME||"")}! O que vamos estudar hoje?</div>${piSVG("feliz",150)}</div>
   </header>
@@ -2098,7 +2116,7 @@ function homeEn(){
     <div class="st"><small>Prova de Inglês</small><b>${dExam}</b><em>${dExam===1?"dia":"dias"} · quarta, 2/12</em></div>
     <div class="st"><small>Fases</small><b>${comp}<span>/${ts.length}</span></b><em>completas</em></div>
   </div>
-  <div class="cta"><button class="btn pri big" id="missao">${ico("play",18)} ${enGet(prox).viu?"Missão":"Aprender"}: ${EN_TEMAS[prox].name}</button></div>
+  <div class="cta"><button class="btn pri big" id="missao">${ico("play",18)} ${enGet(prox).viu?"Missão":"Aprender"}: ${EN_TEMAS[prox].name}</button><button class="btn big" id="simen">${ico("note",22)} Simulado de Inglês</button></div>
   <h2 class="sec">Trilha de Inglês<span class="muted sub">antes de cada fase tem uma lição rapidinha</span></h2>
   <div class="trilha">${ts.map((t,i)=>noEn(t,i,prox)).join("")}</div>`;
   bindTheme(app);
@@ -2106,6 +2124,7 @@ function homeEn(){
   layoutTrilha(app.querySelector(".trilha"));
   app.querySelector("#som").onclick=()=>{SOM=!SOM;try{localStorage.setItem("alg6:som",SOM?"1":"0");}catch(e){}render();};
   app.querySelector("#missao").onclick=()=>abrirTemaEn(prox);
+  app.querySelector("#simen").onclick=iniciarSimEn;
   app.querySelectorAll("[data-en]").forEach(b=>b.onclick=()=>abrirTemaEn(b.dataset.en));
   app.querySelectorAll("[data-lic]").forEach(b=>b.onclick=e=>{e.stopPropagation();go({name:"enlicao",t:b.dataset.lic});});
 }
@@ -2161,13 +2180,14 @@ function questionEn(){
         <div class="row"><button class="btn pri" id="padler">${ico("sparkle",20)} Ler minha letra</button><button class="btn" id="paddesf">${ico("undo",20)} Desfazer</button><button class="btn ghost" id="padlimpa">Apagar</button></div></div>
       <div class="ansrow"><input id="ans" type="text" lang="en" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="ou digite aqui"></div>`;
   app.innerHTML=`
-  <div class="top">${btn("back","ghost",IC.left,"Trilha")}<span class="spacer"></span><span class="chip en">${T.cap} · ${T.name}</span>${btn("next","",IC.right,"Próxima")}</div>
+  <div class="top">${btn("back","ghost",IC.left,v.sim?"Sair":"Trilha")}<span class="spacer"></span><span class="chip en">${v.sim?`Simulado · ${v.i+1} de ${v.ids.length}`:`${T.cap} · ${T.name}`}</span>${btn("next",v.sim?"pri":"",IC.right,v.sim&&v.i===v.ids.length-1?"Terminar":"Próxima")}</div>
+  ${v.sim?`<div class="mbar" aria-label="Simulado">${v.ids.map((id,k)=>`<i class="${v.res[id]?"on":""}${k===v.i?" cur":""}"></i>`).join("")}<span>Simulado de Inglês</span></div>`:""}
   ${v.mis?`<div class="mbar" aria-label="Missão">${Array.from({length:MISSAO_N},(_,k)=>`<i class="${k<v.mis.n?"on":""}${k===v.mis.n?" cur":""}"></i>`).join("")}<span>Missão · ${T.name}</span></div>`:""}
   <div class="enq">
     ${q.texto?`<div class="panel en-texto"><div class="en-texto-h">${ico("book",18)} Leia o texto</div><p lang="en">${esc(q.texto)}</p></div>`:""}
     <div class="panel en-card"><div class="en-ins">${q.ins}</div>${q.sent?`<div class="en-sent" lang="en" id="sent">${lacuna(q.sent)}</div>`:""}${q.pt?`<div class="en-pt">${ico("bubble",16)} ${esc(q.pt)}</div>`:""}</div>
     <div class="panel en-ans">${ui}
-      <div class="row">${btn("chk","pri",IC.check,"Conferir")}${btn("hint","",IC.bulb,"Dica")}${btn("sol","",IC.olho,"Ver a resposta")}</div>
+      <div class="row">${v.sim?btn("chk","pri",IC.check,"Registrar"):btn("chk","pri",IC.check,"Conferir")+btn("hint","",IC.bulb,"Dica")+btn("sol","",IC.olho,"Ver a resposta")}</div>
       <div id="fb" aria-live="polite"></div></div>
   </div>`;
   const fb=app.querySelector("#fb");
@@ -2194,6 +2214,7 @@ function questionEn(){
   const doCheck=()=>{
     const val=valor(),r=enCheck(q,val);
     if(r.r==="fmt"){show("warn",q.kind==="mc"?"Escolha uma alternativa":q.kind==="tiles"?"Toque nas palavras para montar a frase":"Escreva a resposta primeiro");return;}
+    if(v.sim){v.res[q.id]={val,ok:r.r==="ok"};save();return proxima();}  // simulado: registra e segue, sem mostrar se acertou
     x.tries=(x.tries||0)+1;let unlock="";
     if(!x.counted){x.counted=1;const g=enG(q.t);g.n++;
       if(r.r==="ok"&&!x.seen){const antes=enCompleto(q.t);g.ok++;if(!antes&&enCompleto(q.t)){const lib=Object.keys(EN_PREREQ).filter(k=>EN_PREREQ[k]===q.t);unlock="Você completou "+T.name+(lib.length?" e liberou "+lib.map(k=>EN_TEMAS[k].name).join(" e "):"")+"!";}}
@@ -2210,18 +2231,46 @@ function questionEn(){
     save();
   };
   const proxima=()=>{
+    if(v.sim){if(v.i+1>=v.ids.length)return go({name:"fimsimen",ids:v.ids,res:v.res});return go({...v,i:v.i+1});}
     if(v.mis&&v.mis.n>=MISSAO_N)return go({name:"fimen",mis:v.mis,t:q.t});
     if(v.i+1<v.ids.length)return go({...v,i:v.i+1});
     v.ids.push(newEn(q.t,q.sent+q.ins));go({...v,i:v.i+1});
   };
   app.querySelector("#chk").onclick=doCheck;
   if(inp)inp.addEventListener("keydown",e=>{if(e.key==="Enter")doCheck();});
+  if(v.sim){app.querySelector("#next").onclick=proxima;
+    let sair=false;const bk=app.querySelector("#back");bk.onclick=()=>{if(!sair){sair=true;aviso("Toque de novo em Sair para largar o simulado.");setTimeout(()=>sair=false,3000);return;}go({name:"en"});};
+    if(v.res[q.id]&&inp)inp.value=v.res[q.id].val;return;}
   app.querySelector("#hint").onclick=()=>show("info","<b>Dica:</b> "+q.hint);
   app.querySelector("#sol").onclick=()=>{x.seen=true;show("info",`<b>Resposta:</b> <span lang="en">${esc(q.show)}</span><br><span style="font-weight:600">${q.exp}</span>`);};
   app.querySelector("#next").onclick=proxima;
   app.querySelector("#back").onclick=()=>go({name:"en"});
 }
 
+function iniciarSimEn(){
+  EN_TEXTO=null;const ordem=["e1","e1","e2","e2","e3","e3","e4","e4","e5","e6"];
+  go({name:"enq",sim:true,res:{},i:0,ids:ordem.map(t=>newEn(t))});
+}
+function fimSimEn(){
+  const v=view;let ok=0;
+  const linhas=v.ids.map((id,k)=>{const q=EGEN[id],r=v.res[id],bom=!!(r&&r.ok);if(bom)ok++;
+    return `<div class="it"><span class="mk ${bom?"ok":"bad"}">${bom?"✓":"✕"}</span><div style="flex:1;min-width:0"><b>${k+1}. ${EN_TEMAS[q.t].name}</b>
+      <div class="muted" lang="en">${esc(q.sent||q.ins.replace(/<[^>]+>/g,""))}</div>
+      ${bom?"":`<div>Você: <i>${esc(r?r.val:"(em branco)")}</i> · Certo: <b lang="en">${esc(q.show)}</b></div>`}</div></div>`;}).join("");
+  if(!v.pago){v.pago=1;v.ids.forEach(id=>{const r=v.res[id];if(r&&r.ok){hojeConta().n++;ganharXP(5);}});checarMeta();save();}
+  const fracos=[...new Set(v.ids.filter(id=>!(v.res[id]&&v.res[id].ok)).map(id=>EGEN[id].t))];
+  app.innerHTML=`<div class="fim">
+    <div class="fim-pi">${piSVG(ok>=8?"festa":ok>=6?"feliz":"normal",150)}</div>
+    <h1>Simulado: ${ok} de ${v.ids.length}</h1>
+    <p class="muted" style="font-weight:700;margin:6px 0 0">${ok>=8?"Muito bem! Você está pronta para a prova.":ok>=6?"Bom caminho! Revise os temas abaixo.":"Normal errar agora. Revise as lições e tente de novo."} <span class="xp">+${ok*5} XP</span></p>
+    ${fracos.length?`<div class="fb info" style="margin-top:14px;text-align:left"><b>Para revisar:</b><div class="row" style="margin-top:6px">${fracos.map(t=>`<button class="no-lic" data-lic="${t}">${ico("book",15)} ${EN_TEMAS[t].name}</button>`).join("")}</div></div>`:""}
+    <div class="res" style="text-align:left;margin-top:14px">${linhas}</div>
+    <div class="actions" style="justify-content:center;margin-top:18px"><button class="btn pri big" id="denovo">${ico("refresh",20)} Novo simulado</button><button class="btn big" id="trilha">Voltar à trilha</button></div></div>`;
+  if(ok>=8){beep(true);setTimeout(()=>confete(app.querySelector(".fim-pi")),200);}
+  app.querySelectorAll("[data-lic]").forEach(b=>b.onclick=()=>go({name:"enlicao",t:b.dataset.lic}));
+  app.querySelector("#denovo").onclick=iniciarSimEn;
+  app.querySelector("#trilha").onclick=()=>go({name:"en"});
+}
 function fimMissaoEn(){
   const v=view,m=v.mis||{n:0,ok:0,xp:0},t=v.t,T=EN_TEMAS[t]||{name:""};
   const est=m.ok>=5?3:m.ok>=4?2:m.ok>=3?1:0,g=enG(t);g.stars=Math.max(g.stars||0,est);g.missoes=(g.missoes||0)+1;save();
@@ -2276,11 +2325,58 @@ function telaNome(){
     NOME=n.charAt(0).toUpperCase()+n.slice(1);try{localStorage.setItem("alg6:nome",NOME);}catch(e){}
     go({name:"materias"});aviso("Olá, "+NOME+"! Vamos estudar?");};
 }
+/* ---------- tempo de estudo (técnica Pomodoro) ---------- */
+const POMO_K="alg6:pomo";
+let P=(()=>{try{return JSON.parse(localStorage.getItem(POMO_K))||{};}catch(e){return{};}})();
+P.dur=P.dur||20;P.pausa=P.pausa||5;P.fase=P.fase||"foco";
+const pSave=()=>{try{localStorage.setItem(POMO_K,JSON.stringify(P));}catch(e){}};
+const pHoje=()=>{if(!P.hoje||P.hoje.d!==today())P.hoje={d:today(),s:0};return P.hoje;};
+const pTotal=()=>(P.fase==="foco"?P.dur:P.pausa)*60000;
+const pResta=()=>P.fim?Math.max(0,P.fim-Date.now()):(P.resto!=null?P.resto:pTotal());
+const mmss=ms=>{const t=Math.ceil(ms/1000),m=Math.floor(t/60),s=t%60;return m+":"+String(s).padStart(2,"0");};
+let pUlt=Date.now();
+function pomoTick(){
+  const agora=Date.now();
+  if(P.fim&&P.fase==="foco"){pHoje().s+=Math.min(5,Math.max(0,(agora-pUlt)/1000));}
+  pUlt=agora;
+  if(P.fim&&agora>=P.fim){const eraFoco=P.fase==="foco";P.fase=eraFoco?"pausa":"foco";P.fim=null;P.resto=null;pSave();
+    beep(true);setTimeout(()=>beep(true),350);
+    aviso(eraFoco?`Hora da pausa! Descanse ${P.pausa} minutos: beba água e alongue o corpo.`:"Pausa terminada! Bora voltar a estudar?");
+    pomoUI(true);return;}
+  pomoUI(false);if(Math.floor(agora/1000)%10===0)pSave();
+}
+function pomoPlay(){if(P.fim)return;P.fim=Date.now()+pResta();P.resto=null;pUlt=Date.now();pSave();pomoUI(true);}
+function pomoPause(){if(!P.fim)return;P.resto=pResta();P.fim=null;pSave();pomoUI(true);}
+function pomoReset(){P.fim=null;P.resto=null;P.fase="foco";pSave();pomoUI(true);}
+function pomoUI(refaz){
+  let el=document.querySelector(".pomo");
+  if(!el){el=document.createElement("div");el.className="pomo";
+    el.innerHTML=`<div class="pomo-panel" hidden></div><button class="pomo-pill" type="button" aria-label="Tempo de estudo"></button>`;document.body.appendChild(el);
+    el.querySelector(".pomo-pill").onclick=()=>{const pn=el.querySelector(".pomo-panel");pn.hidden=!pn.hidden;pomoUI(true);};refaz=true;}
+  el.hidden=view.name==="nome";
+  const r=pResta(),rod=!!P.fim,foco=P.fase==="foco";
+  el.classList.toggle("rodando",rod);el.classList.toggle("pausa",!foco);
+  el.querySelector(".pomo-pill").innerHTML=`${ico("clock",20)}<b>${mmss(r)}</b><span>${foco?"Foco":"Pausa"}</span>`;
+  const pn=el.querySelector(".pomo-panel");if(pn.hidden)return;
+  if(refaz||!pn.firstChild){
+    pn.innerHTML=`<div class="pomo-h"><b>${foco?"Hora de estudar":"Hora da pausa"}</b><button class="pomo-x" type="button" aria-label="Fechar">✕</button></div>
+      <div class="pomo-t">${mmss(r)}</div><div class="pomo-bar"><i style="width:${(1-r/pTotal())*100}%"></i></div>
+      <div class="row pomo-b"><button class="btn pri" type="button" id="pplay">${rod?ico("pause",18)+" Pausar":ico("play",18)+" Começar"}</button><button class="btn" type="button" id="preset">${ico("refresh",18)} Reiniciar</button></div>
+      <div class="pomo-d">Foco de ${[15,20,25].map(m=>`<button type="button" class="chip-q${P.dur===m?" on":""}" data-m="${m}">${m} min</button>`).join("")}</div>
+      <div class="pomo-hoje">${ico("clock",16)} Hoje: <b class="pomo-min">${Math.floor(pHoje().s/60)} min</b> de estudo</div>
+      <p class="muted pomo-dica">Técnica Pomodoro: estude ${P.dur} minutos com atenção total e depois descanse ${P.pausa}. Assim a cabeça aprende mais e cansa menos.</p>`;
+    pn.querySelector(".pomo-x").onclick=()=>{pn.hidden=true;};
+    pn.querySelector("#pplay").onclick=()=>{P.fim?pomoPause():pomoPlay();};
+    pn.querySelector("#preset").onclick=pomoReset;
+    pn.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{P.dur=+b.dataset.m;if(!P.fim&&P.fase==="foco")P.resto=null;pSave();pomoUI(true);});
+  }else{pn.querySelector(".pomo-t").textContent=mmss(r);pn.querySelector(".pomo-bar i").style.width=((1-r/pTotal())*100)+"%";pn.querySelector(".pomo-min").textContent=Math.floor(pHoje().s/60)+" min";}
+}
+setInterval(pomoTick,1000);
 function navMobile(){
   if(!MOBILE)return;let n=document.querySelector(".tabbar");
   if(!n){n=document.createElement("nav");n.className="tabbar";n.setAttribute("aria-label","Navegação");document.body.appendChild(n);}
-  const foco=["q","enq","enlicao","fim","fimen","nome"].includes(view.name);n.hidden=foco;document.documentElement.classList.toggle("com-tabbar",!foco);
-  const at=view.name==="materias"?"m":["en","enq","enlicao","fimen"].includes(view.name)?"en":"alg";
+  const foco=["q","enq","enlicao","fim","fimen","fimsimen","nome"].includes(view.name);n.hidden=foco;document.documentElement.classList.toggle("com-tabbar",!foco);
+  const at=view.name==="materias"?"m":["en","enq","enlicao","fimen","fimsimen"].includes(view.name)?"en":"alg";
   n.innerHTML=`<button data-go="materias" class="${at==="m"?"on":""}">${ico("home",24)}<span>Início</span></button>
     <button data-go="home" class="${at==="alg"?"on":""}"><b>±</b><span>Álgebra</span></button>
     <button data-go="en" class="${at==="en"?"on":""}"><b>Aa</b><span>Inglês</span></button>`;
@@ -2298,8 +2394,10 @@ function render(){
   else if(view.name==="enlicao")licaoEn();
   else if(view.name==="enq")questionEn();
   else if(view.name==="fimen")fimMissaoEn();
+  else if(view.name==="fimsimen")fimSimEn();
   else materias();
   navMobile();
+  pomoUI(false);
 }
 restoreView();
 render();

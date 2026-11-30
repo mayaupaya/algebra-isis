@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+body{background:linear-gradient(135deg,#8b6dff 0%,#6a47f2 55%,#5536dc 100%);font-family:"Nunito",system-ui,sans-serif;color:#fff;position:relative}
+.c1{position:absolute;right:-90px;top:-120px;width:460px;height:460px;border-radius:50%;background:rgba(255,255,255,.09)}
+.c2{position:absolute;left:300px;bottom:-200px;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.07)}
+.dots{position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.14) 2.5px,transparent 3px) 0 0/34px 34px;opacity:.5}
+.txt{position:absolute;left:78px;top:110px;width:640px}
+h1{font:800 104px/0.95 "Baloo 2",sans-serif;margin:0}
+p{font-weight:700;font-size:34px;line-height:1.3;margin:22px 0 0;opacity:.95}
+.chips{display:flex;gap:14px;margin-top:34px}
+.chip{background:#fff;color:#4c2fd6;border-radius:99px;padding:12px 26px;font:800 30px "Baloo 2",sans-serif}
+.chip.en{color:#d94a7a}
+.pi{position:absolute;right:80px;bottom:56px}
+.bal{position:absolute;right:90px;top:70px;background:#fff;color:#1e1a3c;font:800 34px "Baloo 2",sans-serif;padding:16px 26px;border-radius:26px;box-shadow:0 10px 30px rgba(30,10,90,.25)}
+.bal:after{content:"";position:absolute;bottom:-16px;left:50%;margin-left:-16px;border:16px solid transparent;border-top-color:#fff;border-bottom:0}
+</style></head><body><div class="dots"></div><div class="c1"></div><div class="c2"></div>
+<div class="txt"><h1>Estudos<br>com o Pi</h1><p>Matemática e Inglês do 6º ano, com fases, missões e estrelas.</p>
+<div class="chips"><span class="chip">± Álgebra</span><span class="chip en">Aa Inglês</span></div></div>
+<div class="bal">Bora estudar?</div><div class="pi" id="pi"></div>
+<script>function piSVG(pose,size){
+  pose=pose||"normal";size=size||120;
+  const B="#b7a3f7",BD="#9f86ef",F="#fff6e6",K="#211a3a";
+  const olho=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="5.5" ry="7.5" fill="${K}"/><circle cx="${x+1.8}" cy="${y-2.8}" r="1.8" fill="#fff"/>`;
+  const fechado=(x,y)=>`<path d="M${x-6} ${y+2}Q${x} ${y-6} ${x+6} ${y+2}" stroke="${K}" stroke-width="3.6" fill="none" stroke-linecap="round"/>`;
+  const dormido=(x,y)=>`<path d="M${x-6} ${y}Q${x} ${y+5} ${x+6} ${y}" stroke="${K}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`;
+  let eyes=olho(51,57)+olho(73,57),mouth="",extra="";
+  let armL=`<ellipse cx="22" cy="80" rx="9" ry="13" fill="${BD}"/>`,armR=`<ellipse cx="98" cy="80" rx="9" ry="13" fill="${BD}"/>`;
+  if(pose==="feliz"||pose==="festa"){eyes=fechado(51,58)+fechado(73,58);mouth=`<path d="M56 68Q62 74 68 68" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    armR=`<ellipse cx="101" cy="54" rx="9" ry="13" fill="${BD}" transform="rotate(35 101 54)"/>`;extra=`<path d="M109 32l5-7M114 40l8-3" stroke="${BD}" stroke-width="3.5" stroke-linecap="round"/>`;}
+  if(pose==="festa"){armL=`<ellipse cx="19" cy="54" rx="9" ry="13" fill="${BD}" transform="rotate(-35 19 54)"/>`;
+    extra=`<g fill="#ffc24b"><path d="M12 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M108 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g><circle cx="100" cy="40" r="3" fill="#ff6b5e"/><circle cx="22" cy="40" r="3" fill="#4cbf5e"/>`;}
+  if(pose==="pensando"){eyes=olho(55,53)+olho(77,53);mouth=`<path d="M58 69h8" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`;extra=`<circle cx="104" cy="26" r="4" fill="${BD}"/><circle cx="113" cy="13" r="6" fill="${BD}"/>`;}
+  if(pose==="ops"){mouth=`<ellipse cx="62" cy="70" rx="3.5" ry="3" fill="${K}"/>`;extra=`<path d="M43 45l9 3M81 45l-9 3" stroke="${K}" stroke-width="3" stroke-linecap="round"/><path d="M97 34q4 7 0 10q-4-3 0-10z" fill="#7cc4ff"/>`;}
+  if(pose==="dormindo"){eyes=dormido(51,60)+dormido(73,60);extra=`<text x="95" y="32" font-family="system-ui" font-weight="800" font-size="16" fill="${BD}">z</text><text x="106" y="20" font-family="system-ui" font-weight="800" font-size="12" fill="${BD}">z</text>`;}
+  const corpo=`<path d="M20 56C20 32 38 16 60 16S100 32 100 56V104C100 111 95 116 88 116H74C69 116 66 112 66 107V102H54V107C54 112 51 116 46 116H32C25 116 20 111 20 104Z" fill="${B}"/>`;
+  const amassa=pose==="dormindo"?' transform="translate(0 22) scale(1 .82)"':"";
+  return `<svg class="pi pi-${pose}" width="${size}" height="${Math.round(size*132/126)}" viewBox="-2 -2 126 132" aria-hidden="true"><ellipse cx="60" cy="124" rx="34" ry="5" fill="rgba(70,50,160,.14)"/><g${amassa}><path d="M44 22Q40 12 35 8" stroke="${B}" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="34" cy="7" r="7" fill="${B}"/>${corpo}<ellipse cx="40" cy="32" rx="11" ry="6" fill="#fff" opacity=".3"/><ellipse cx="62" cy="58" rx="30" ry="23" fill="${F}"/>${eyes}${mouth}${armL}${armR}</g>${extra}</svg>`;
+}
+document.getElementById("pi").innerHTML=piSVG("feliz",330);</script></body></html>
