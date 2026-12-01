@@ -374,6 +374,17 @@ sup{font-size:.65em;line-height:0}
 .pomo-d{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:700;font-size:14px}
 .pomo-hoje{margin-top:10px;font-weight:700}
 .pomo-dica{font-size:13px;margin:8px 0 0}
+/* treino sem fim de frações */
+.lv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.lv-card{border:0;border-radius:24px;padding:16px 18px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;color:#fff;box-shadow:var(--sh);min-height:150px;position:relative;overflow:hidden;transition:transform .08s}
+.lv-card:active{transform:translateY(3px)}
+.lv-card::after{content:"";position:absolute;right:-28px;top:-28px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.14)}
+.lv-card.c-roxo{background:var(--roxo)}.lv-card.c-azul{background:var(--azul)}.lv-card.c-coral{background:var(--coral)}.lv-card.c-verde{background:var(--verde)}.lv-card.c-amarelo{background:var(--amarelo);color:#3a2a00}
+.lv-ex{font:800 21px var(--f-body);letter-spacing:.02em;background:rgba(255,255,255,.24);border-radius:12px;padding:2px 10px;position:relative;z-index:1}
+.lv-card b{font:800 20px/1.2 var(--f-display);margin-top:6px;position:relative;z-index:1}
+.lv-card small{font-weight:700;opacity:.92;position:relative;z-index:1}
+.lv-go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;background:#fff;color:#4c2fd6;border-radius:99px;padding:5px 12px;font-weight:800;font-size:14px;position:relative;z-index:1}
+.mobile .lv-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mobile .lv-card{min-height:136px;padding:14px}.mobile .lv-card b{font-size:16px}.mobile .lv-ex{font-size:18px}
 .tabbar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;justify-content:space-around;gap:6px;background:linear-gradient(135deg,#7b5cff,#5b3fe0);border-radius:28px;padding:8px;box-shadow:0 10px 30px rgba(60,30,160,.35)}
 .tabbar button{flex:1;border:0;background:transparent;color:rgba(255,255,255,.75);border-radius:20px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:12px;min-height:56px}
 .tabbar button b{font:800 22px/24px var(--f-display);height:24px}
@@ -750,9 +761,9 @@ const money=x=>"R$ "+(+x).toLocaleString("pt-BR",{maximumFractionDigits:2});
 const simpStep=(n,d)=>{const[a,b]=sm(n,d);return(a===n&&b===d)?[]:["Simplificando: "+fr(n,d)+" = "+frT(n,d)];};
 
 /* ---- AV1: frações ---- */
-function gAddSub(L){
+function gAddSub(L,opForce){
   for(;;){
-    const op=pk(["+","−"]);let d1,d2;
+    const op=opForce||pk(["+","−"]);let d1,d2;
     if(L===1){d1=d2=rnd(3,12);}
     else if(L===2){d1=pk([2,3,4,5,6]);d2=d1*pk([2,3]);if(Math.random()<.5)[d1,d2]=[d2,d1];}
     else{do{d1=pk([3,4,5,6,8,9,10,12]);d2=pk([3,4,5,6,8,9,10,12]);}while(d1===d2||d1%d2===0||d2%d1===0);}
@@ -781,7 +792,7 @@ function gMul(L){
 }
 function gDiv(L){
   let a,b,c,d,expr,pre=[];
-  if(L===1){a=rnd(1,7);b=rnd(2,8);c=rnd(1,7);d=rnd(2,8);expr=`${fr(a,b)} ÷ ${fr(c,d)}`;}
+  if(L===1){do{b=rnd(2,8);d=rnd(2,8);a=rnd(1,b-1);c=rnd(1,d-1);}while(a===b||c===d);expr=`${fr(a,b)} ÷ ${fr(c,d)}`;}
   else if(L===2){
     if(Math.random()<.5){const k=rnd(2,9);c=rnd(1,5);d=rnd(c+1,8);a=k;b=1;expr=`${k} ÷ ${fr(c,d)}`;pre=[`${k} = ${fr(k,1)}`];}
     else{const k=rnd(2,6);a=rnd(1,5);b=rnd(a+1,8);c=k;d=1;expr=`${fr(a,b)} ÷ ${k}`;pre=[`${k} = ${fr(k,1)}`];}
@@ -988,8 +999,18 @@ const THEMES={
   t7:{av:"AV2",name:"Decimais: escrever e comparar",gen:gDec,mc:true},
   t8:{av:"AV2",name:"Porcentagem",gen:gPct,mc:true},
   t9:{av:"AV2",name:"Decimal, fração e porcentagem",gen:gDecFrac,mc:true},
-  t10:{av:"AV2",name:"Aumento e desconto",gen:gPrice,mc:true}
+  t10:{av:"AV2",name:"Aumento e desconto",gen:gPrice,mc:true},
+  /* treino sem fim de frações: um tipo de conta por vez, sempre aberto */
+  f1:{av:"Frações",name:"Somar · mesmo denominador",gen:()=>gAddSub(1,"+"),livre:true,cor:"roxo",ex:"3/8 + 2/8"},
+  f2:{av:"Frações",name:"Subtrair · mesmo denominador",gen:()=>gAddSub(1,"−"),livre:true,cor:"azul",ex:"7/9 − 4/9"},
+  f3:{av:"Frações",name:"Somar · denominadores diferentes",gen:()=>gAddSub(rnd(2,3),"+"),livre:true,cor:"coral",ex:"1/2 + 1/3"},
+  f4:{av:"Frações",name:"Subtrair · denominadores diferentes",gen:()=>gAddSub(rnd(2,3),"−"),livre:true,cor:"amarelo",ex:"3/4 − 1/6"},
+  f5:{av:"Frações",name:"Multiplicar frações",gen:()=>gMul(rnd(2,3)),livre:true,cor:"verde",ex:"2/3 × 3/5"},
+  f6:{av:"Frações",name:"Dividir frações",gen:()=>gDiv(1),livre:true,cor:"roxo",ex:"3/4 ÷ 2/5"},
+  f7:{av:"Frações",name:"As quatro contas misturadas",gen:()=>pk([()=>gAddSub(rnd(1,3)),()=>gAddSub(rnd(2,3)),()=>gMul(rnd(2,3)),()=>gDiv(rnd(1,1))])(),livre:true,cor:"azul",ex:"+ − × ÷"}
 };
+const TRILHA=Object.keys(THEMES).filter(t=>!THEMES[t].livre);
+const LIVRES=Object.keys(THEMES).filter(t=>THEMES[t].livre);
 function newGen(t,n,exclude){
   const T=THEMES[t],g=(S.g&&S.g[t])||{},L=g.lvl||1;let o;
   for(let k=0;k<8;k++){o=T.gen(L);if(!exclude||(o.text+(o.expr||""))!==exclude)break;}
@@ -1023,7 +1044,7 @@ function checarMeta(){const d=hojeConta();if(d.n>=META&&!(S.streak&&S.streak.las
   setTimeout(()=>aviso("Meta do dia batida! Sequência de "+S.streak.n+(S.streak.n===1?" dia":" dias")+". +20 XP"),900);}}
 function iniciarMissao(t){go({name:"q",gen:t,ids:[newGen(t,1).id],i:0,sim:false,back:{name:"home"},mis:{t,n:0,ok:0,xp:0}});}
 function proximoTema(){const d=diaPlano(),hoje=d===null?[]:PLANO[d];
-  return hoje.find(t=>liberado(t)&&!completo(t))||Object.keys(THEMES).find(t=>liberado(t)&&!completo(t))||hoje.find(t=>liberado(t)&&feitosHoje(t)<metaTema(t))||hoje.find(t=>liberado(t))||"t1";}
+  return hoje.find(t=>liberado(t)&&!completo(t))||TRILHA.find(t=>liberado(t)&&!completo(t))||hoje.find(t=>liberado(t)&&feitosHoje(t)<metaTema(t))||hoje.find(t=>liberado(t))||"t1";}
 function noTrilha(t,i,prox){
   const off=[0,70,110,70,0,-70,-110,-70][i%8];
   const lb=liberado(t),ok=completo(t),g=(S.g&&S.g[t])||{},m=metaTema(t),est=ok?Math.max(1,g.stars||0):(g.stars||0);
@@ -1142,7 +1163,7 @@ function check(q,raw){
    ============================================================ */
 /* começo do zero (uma vez por versão): apaga progresso, rabiscos e instruções vistas; o tema fica */
 try{if(localStorage.getItem("alg6:reset")!=="2"){Object.keys(localStorage).filter(k=>k.startsWith("alg6:")&&k!=="alg6:theme"&&k!=="alg6:reset").forEach(k=>localStorage.removeItem(k));localStorage.setItem("alg6:reset","2");}}catch(e){}
-const VERSAO="v52";
+const VERSAO="v53";
 /* celular: sem caderno digital (conta no caderno de papel), coluna única e barra de navegação embaixo */
 const MOBILE=(()=>{try{return /[?&]mobile=1/.test(location.search)||Math.min(screen.width||999,screen.height||999)<600;}catch(e){return false;}})();
 try{if(MOBILE)document.documentElement.classList.add("mobile");}catch(e){}
@@ -1403,15 +1424,17 @@ function home(){
     <button class="btn big" id="sim">${ico("note",22)} Simulado ${ag==="trim"?"da trimestral":"da anual"}</button>
     ${toReview?`<button class="btn big" id="rev">${ico("refresh",22)} Revisar erros (${toReview})</button>`:""}
   </div>
+  <h2 class="sec">Treino sem fim de frações<span class="muted sub">escolha o tipo de conta · as contas nunca acabam</span></h2>
+  <div class="lv-grid">${LIVRES.map(t=>{const T=THEMES[t],g=(S.g&&S.g[t])||{};return`<button class="lv-card c-${T.cor}" data-lv="${t}"><span class="lv-ex">${esc(T.ex)}</span><b>${T.name}</b><small>${g.n?`${g.n} feitas · ${g.ok||0} certas`:"Ainda não começou"}</small><span class="lv-go">${ico("play",16)} Treinar</span></button>`;}).join("")}</div>
   <h2 class="sec">Sua trilha<span class="muted sub">complete uma fase para liberar a próxima</span></h2>
-  <div class="trilha">${Object.keys(THEMES).map((t,i)=>noTrilha(t,i,prox)).join("")}</div>
+  <div class="trilha">${TRILHA.map((t,i)=>noTrilha(t,i,prox)).join("")}</div>
   ${order.map(g=>`<h2 class="sec">${GROUPS[g].title}<span class="muted sub">${GROUPS[g].sub}</span></h2>
   <div class="chs">${Object.keys(CHAPTERS).filter(c=>CHAPTERS[c].grp===g).map(chCard).join("")}</div>`).join("")}
   <p class="muted" style="margin-top:22px;font-size:15px">Seu progresso e seus rabiscos ficam salvos neste iPad (neste navegador). Não limpe os dados do site.</p>
-  <p class="muted diag" style="margin:10px 0 0;font-size:13px">${VERSAO} · progresso ${ARMAZENA?"sendo guardado neste iPad "+ico("check",13):"NÃO está sendo guardado "+ico("alert",13)} · temas completos: ${Object.keys(THEMES).filter(completo).length} de ${Object.keys(THEMES).length}</p>
+  <p class="muted diag" style="margin:10px 0 0;font-size:13px">${VERSAO} · progresso ${ARMAZENA?"sendo guardado neste iPad "+ico("check",13):"NÃO está sendo guardado "+ico("alert",13)} · temas completos: ${TRILHA.filter(completo).length} de ${TRILHA.length}</p>
   <details class="pais"><summary>Área dos pais</summary>
     <p class="muted" style="margin:6px 0 10px;font-size:15px">Se o progresso se perdeu, marque os temas do treino que ela já tinha completado. Isso libera as fases seguintes.</p>
-    <div class="pais-l">${Object.keys(THEMES).map(t=>`<label class="pais-it"><input type="checkbox" data-pt="${t}" ${completo(t)?"checked":""}> ${THEMES[t].name}</label>`).join("")}</div>
+    <div class="pais-l">${TRILHA.map(t=>`<label class="pais-it"><input type="checkbox" data-pt="${t}" ${completo(t)?"checked":""}> ${THEMES[t].name}</label>`).join("")}</div>
   </details>`;
   bindTheme(app);
   app.querySelectorAll("[data-pt]").forEach(c=>c.onchange=()=>{const t=c.dataset.pt;S.g=S.g||{};const g=S.g[t]||(S.g[t]={n:0,ok:0,streak:0,miss:0,lvl:1});
@@ -1425,6 +1448,7 @@ function home(){
   const travado=t=>{if(liberado(t))return false;aviso("Para abrir esta fase, complete primeiro “"+THEMES[PREREQ[t]].name+"” (acerte "+alvoTema(PREREQ[t])+").");return true;};
   app.querySelectorAll(".no").forEach(b=>b.onclick=()=>{const t=b.dataset.th;if(travado(t))return;iniciarMissao(t);});
   app.querySelector("#missao").onclick=()=>iniciarMissao(prox);
+  app.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{const t=b.dataset.lv;go({name:"q",gen:t,ids:[newGen(t,1).id],i:0,sim:false,back:{name:"home"}});});
   app.querySelector("#sim").onclick=()=>startSim(ag);
   const rv=app.querySelector("#rev");if(rv)rv.onclick=()=>{
     const ids=Q.filter(q=>{const x=S.q[q.id];return x&&(x.s==="bad"||x.seen);}).map(q=>q.id);
@@ -1465,7 +1489,7 @@ function question(){
   <div class="top">
     ${btn("back","ghost",IC.left,v.sim?"Sair do simulado":"Voltar")}
     <div class="prog" aria-label="Progresso">${dots}</div><span class="spacer"></span>
-    <span class="chip">${v.sim?`Simulado · ${v.i+1} de ${v.ids.length}`:qlabel(q)}</span>${v.gen?`<span class="chip lv">Nível ${(S.g&&S.g[v.gen]&&S.g[v.gen].lvl)||1} · ${(S.g&&S.g[v.gen]&&S.g[v.gen].ok)||0} certas</span>`:""}
+    <span class="chip">${v.sim?`Simulado · ${v.i+1} de ${v.ids.length}`:qlabel(q)}</span>${v.gen?(THEMES[v.gen].livre?`<span class="chip lv">${(S.g&&S.g[v.gen]&&S.g[v.gen].ok)||0} certas · sem fim</span>`:`<span class="chip lv">Nível ${(S.g&&S.g[v.gen]&&S.g[v.gen].lvl)||1} · ${(S.g&&S.g[v.gen]&&S.g[v.gen].ok)||0} certas</span>`):""}
     ${btn("prev","ghost",IC.left,"Anterior",v.i===0?"disabled":"")}
     ${btn("next",v.sim?"pri":"",v.i===v.ids.length-1&&!v.gen?IC.door:IC.right,v.i===v.ids.length-1&&!v.gen?(v.sim?"Terminar":"Fim"):"Próxima")}
   </div>
@@ -1545,7 +1569,7 @@ function question(){
     x.tries=(x.tries||0)+1;
     let lvmsg="",xpGanho=0;
     if(q0.gen&&!x.counted&&(r.r==="ok"||r.r==="bad")){x.counted=1;lvmsg=updateGen(q0.gen,r.r==="ok"&&!x.seen);
-      if(v.mis){v.mis.n++;if(r.r==="ok"&&!x.seen)v.mis.ok++;if(lvmsg&&/liberou|completou/.test(lvmsg))v.mis.unlock=lvmsg;app.querySelectorAll(".mbar i").forEach((e,k)=>{e.classList.toggle("on",k<v.mis.n);e.classList.toggle("cur",k===v.mis.n);});}const lv=app.querySelector(".chip.lv");if(lv){const g=S.g[q0.gen];lv.textContent="Nível "+g.lvl+" · "+g.ok+" certas";}}
+      if(v.mis){v.mis.n++;if(r.r==="ok"&&!x.seen)v.mis.ok++;if(lvmsg&&/liberou|completou/.test(lvmsg))v.mis.unlock=lvmsg;app.querySelectorAll(".mbar i").forEach((e,k)=>{e.classList.toggle("on",k<v.mis.n);e.classList.toggle("cur",k===v.mis.n);});}const lv=app.querySelector(".chip.lv");if(lv){const g=S.g[q0.gen];lv.textContent=THEMES[q0.gen].livre?g.ok+" certas · sem fim":"Nível "+g.lvl+" · "+g.ok+" certas";}}
     if(r.r==="ok"){const era=x.s;x.s="ok";const nx=app.querySelector("#next");nx.classList.add("pri");nx.classList.add("pulse");
       if(era!=="ok")hojeConta().n++; // conta cada questão nova acertada hoje
       if(!x.xpDado){x.xpDado=1;xpGanho=x.seen?2:(x.tries===1?10:5);ganharXP(xpGanho);if(v.mis)v.mis.xp+=xpGanho;}
@@ -2065,7 +2089,7 @@ function abrirTemaEn(t){if(!enLiberado(t)){aviso("Para abrir esta fase, complete
 
 function materias(){
   const hj=hojeConta().n,seq=sequencia(),nv=nivelXP();
-  const algC=Object.keys(THEMES).filter(completo).length,enC=Object.keys(EN_TEMAS).filter(enCompleto).length;
+  const algC=TRILHA.filter(completo).length,enC=Object.keys(EN_TEMAS).filter(enCompleto).length;
   app.innerHTML=`
   ${ARMAZENA?"":`<div class="fb bad" style="margin-bottom:12px"><b>Atenção:</b> o Safari não está guardando o progresso neste modo. Confira se a aba não é de <b>Navegação Privada</b>.</div>`}
   <header class="hh">
@@ -2078,7 +2102,7 @@ function materias(){
   <h2 class="sec" style="margin-top:26px">Escolha a matéria</h2>
   <div class="materias">
     <button class="mat mat-en" id="m-en"><span class="mat-badge">${ico("target",16)} Foco</span><span class="mat-ic">Aa</span><b>Inglês</b><small>${enC} de ${Object.keys(EN_TEMAS).length} fases · prova quarta, 2/12</small></button>
-    <button class="mat mat-alg" id="m-alg"><span class="mat-ic">±</span><b>Álgebra</b><small>${algC} de ${Object.keys(THEMES).length} fases · prova quarta, 2/12</small></button>
+    <button class="mat mat-alg" id="m-alg"><span class="mat-ic">±</span><b>Álgebra</b><small>${algC} de ${TRILHA.length} fases · prova quarta, 2/12</small></button>
   </div>
   <p style="margin:22px 0 0"><button class="btn ghost" id="trocanome">Não é ${esc(NOME||"")}? Trocar o nome</button></p>
   <p class="muted diag" style="margin:12px 0 0;font-size:13px">${VERSAO} · progresso ${ARMAZENA?"sendo guardado neste iPad "+ico("check",13):"NÃO está sendo guardado "+ico("alert",13)}</p>`;
