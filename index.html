@@ -385,6 +385,16 @@ sup{font-size:.65em;line-height:0}
 .lv-card small{font-weight:700;opacity:.92;position:relative;z-index:1}
 .lv-go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;background:#fff;color:#4c2fd6;border-radius:99px;padding:5px 12px;font-weight:800;font-size:14px;position:relative;z-index:1}
 .mobile .lv-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mobile .lv-card{min-height:136px;padding:14px}.mobile .lv-card b{font-size:16px}.mobile .lv-ex{font-size:18px}
+/* resultado do simulado: o que errou e por quê */
+.res.erros{display:flex;flex-direction:column;gap:12px}
+.res .it.big{display:block;padding:14px 16px;border-radius:20px;border:2px solid var(--line);background:var(--card)}
+.res .it.big.errou{border-color:#ffc9c3;background:linear-gradient(#fff,#fff7f6)}
+:root[data-theme="dark"] .res .it.big.errou{background:#2a1f2c;border-color:#6b2f33}
+.it-h{display:flex;align-items:center;gap:10px;margin-bottom:6px}.it-h b{font:800 19px var(--f-display)}
+.it-q{margin:4px 0;line-height:1.5}.it-r{margin:6px 0;font-weight:600}
+.porque{background:var(--warn-bg);color:var(--ink);border-radius:14px;padding:10px 14px;margin-top:8px;line-height:1.5}
+.porque b:first-child{color:var(--bad)}
+.como{margin-top:8px;font-weight:600}.como b:first-child{color:var(--accent)}.como ol{margin:4px 0 0;padding-left:22px}.como li{margin:3px 0}
 .tabbar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;justify-content:space-around;gap:6px;background:linear-gradient(135deg,#7b5cff,#5b3fe0);border-radius:28px;padding:8px;box-shadow:0 10px 30px rgba(60,30,160,.35)}
 .tabbar button{flex:1;border:0;background:transparent;color:rgba(255,255,255,.75);border-radius:20px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:12px;min-height:56px}
 .tabbar button b{font:800 22px/24px var(--f-display);height:24px}
@@ -1163,7 +1173,7 @@ function check(q,raw){
    ============================================================ */
 /* começo do zero (uma vez por versão): apaga progresso, rabiscos e instruções vistas; o tema fica */
 try{if(localStorage.getItem("alg6:reset")!=="2"){Object.keys(localStorage).filter(k=>k.startsWith("alg6:")&&k!=="alg6:theme"&&k!=="alg6:reset").forEach(k=>localStorage.removeItem(k));localStorage.setItem("alg6:reset","2");}}catch(e){}
-const VERSAO="v53";
+const VERSAO="v54";
 /* celular: sem caderno digital (conta no caderno de papel), coluna única e barra de navegação embaixo */
 const MOBILE=(()=>{try{return /[?&]mobile=1/.test(location.search)||Math.min(screen.width||999,screen.height||999)<600;}catch(e){return false;}})();
 try{if(MOBILE)document.documentElement.classList.add("mobile");}catch(e){}
@@ -1791,6 +1801,44 @@ function startSim(g){
   ids.forEach(id=>{try{localStorage.removeItem(inkKey(id+":sim"));}catch(e){}});
   go({name:"q",ids,i:0,sim:true,res:{},g,open});
 }
+/* diagnóstico do erro: tenta descobrir o que a aluna fez de errado (erros comuns) */
+function diagErro(q,typed,aberta){
+  const t=String(typed||"").trim(),a=aberta&&q.oa?q.oa:q.ans;
+  if(!t)return "Você deixou esta questão em branco. Na prova, escreva sempre alguma coisa: o desenvolvimento também vale ponto.";
+  if(a.t==="tf")return `O item estava <b>${a.v==="C"?"Certo":"Errado"}</b>. Releia a frase com calma e compare com a regra explicada abaixo.`;
+  if(a.t==="mc"){const esc_=q.opts&&q.opts.find(o=>o.k===t),cert=q.opts&&q.opts.find(o=>o.k===a.v);
+    return `Você marcou a <b>${esc(t)}</b>${esc_?" ("+fmt(esc_.t)+")":""}, mas a certa era a <b>${esc(a.v)}</b>${cert?" ("+fmt(cert.t)+")":""}. Refaça a conta e confira: a sua alternativa só estaria certa se o resultado da conta fosse esse valor.`;}
+  if(a.t==="sym")return "O sinal certo era ÷. Teste cada operação (+ − × ÷) na conta e veja qual dá o resultado da igualdade.";
+  const fm=t.replace(/\s+/g,"").match(/^(\d+)\/(\d+)$/),v=parseNum(t);
+  const fonte=(q.expr||"")+" "+(q.text||"");
+  const fr=[...fonte.matchAll(/\[\[(\d+)\/(\d+)\]\]/g)].map(m=>[+m[1],+m[2]]);
+  if(a.t==="frac"&&fm&&fr.length>=2){
+    const[x,y]=[+fm[1],+fm[2]],[n1,d1]=fr[0],[n2,d2]=fr[1],eq=(p,r)=>p*y===x*r;
+    const cand={mais:[n1*d2+n2*d1,d1*d2],menos:[Math.abs(n1*d2-n2*d1),d1*d2],vezes:[n1*n2,d1*d2],div:[n1*d2,d1*n2]};
+    const cert=Object.keys(cand).find(k=>cand[k][0]*a.d===a.n*cand[k][1]);
+    if(eq(n1+n2,d1+d2))return cert==="vezes"?"Na multiplicação não se soma nada: multiplique numerador com numerador e denominador com denominador.":"Você somou os numeradores <b>e também os denominadores</b>. Não pode: com denominadores diferentes, primeiro é preciso igualá-los (mmc).";
+    if(d1!==d2&&(eq(n1+n2,d1)||eq(n1+n2,d2)))return "Você somou os numeradores sem igualar os denominadores. Isso só vale quando os denominadores já são iguais: ache o mmc primeiro.";
+    if(d1!==d2&&(eq(Math.abs(n1-n2),d1)||eq(Math.abs(n1-n2),d2)))return "Você subtraiu os numeradores sem igualar os denominadores. Isso só vale quando os denominadores já são iguais: ache o mmc primeiro.";
+    if(eq(Math.abs(n1-n2),Math.abs(d1-d2))&&d1!==d2)return "Você subtraiu os numeradores <b>e também os denominadores</b>. Não pode: primeiro iguale os denominadores (mmc).";
+    if(cert==="div"&&eq(n1*n2,d1*d2))return "Na divisão você esqueceu de <b>inverter a segunda fração</b>. ÷ vira × pelo inverso da segunda.";
+    if(cert==="div"&&eq(d1*n2,n1*d2))return "Você inverteu a <b>primeira</b> fração. Só se inverte a segunda: conserva a primeira, inverte a segunda.";
+    if(cert==="vezes"&&(eq(n1*d2,d1*n2)||eq(d1*n2,n1*d2)))return "Você inverteu uma fração, como se fosse divisão. Na multiplicação é direto: de cima com de cima, de baixo com de baixo.";
+    if(x*a.n===y*a.d&&x!==a.n)return "O valor está certo, mas dá para simplificar. Divida em cima e embaixo pelo mesmo número.";
+    if(x===a.d&&y===a.n)return "Você trocou o numerador com o denominador. Confira qual número fica em cima e qual fica embaixo.";
+  }
+  if(!isNaN(v)&&a.v&&a.v.length){
+    const c=a.v[0];
+    if(c!==0&&Math.abs(v+c)<1e-9)return "O <b>sinal</b> ficou trocado: o resultado tem o sinal contrário.";
+    if(c!==0&&(Math.abs(v-c*10)<1e-9||Math.abs(v-c/10)<1e-9||Math.abs(v-c*100)<1e-9||Math.abs(v-c/100)<1e-9))return "Cuidado com a <b>vírgula</b> e os zeros: o seu resultado tem uma casa a mais ou a menos.";
+    if(/%/.test(String(a.show))&&Math.abs(v-(100-c))<1e-9)return "Você achou o que <b>sobra</b> (100% menos a resposta). Releia o que a pergunta pede.";
+    if(q.expr&&!/[\[\](){}^√]/.test(q.expr)&&/[×·÷]/.test(q.expr)&&/[+−]/.test(q.expr)){
+      const tk=q.expr.replace(/=/g,"").trim().split(/\s+/);let acc=+tk[0];for(let i=1;i<tk.length;i+=2){const n=+tk[i+1];const o=tk[i];acc=o==="+"?acc+n:o==="−"?acc-n:o==="÷"?acc/n:acc*n;}
+      if(Math.abs(acc-v)<1e-9)return "Você resolveu <b>da esquerda para a direita</b>. Lembre: multiplicação e divisão vêm <b>antes</b> de soma e subtração.";
+    }
+    if(Math.abs(Math.abs(v-c)-1)<1e-9)return "Faltou pouco! Parece um errinho de conta no último passo. Refaça a última linha com calma.";
+  }
+  return "Compare cada linha da sua conta com a resolução abaixo e veja em que passo o seu caminho começou a diferir.";
+}
 function finishSim(){
   const v=view;let ok=0;
   view={name:"home"};saveView(); // simulado terminado: ao atualizar, volta para o início (não refaz a correção)
@@ -1802,7 +1850,13 @@ function finishSim(){
   <div class="panel" style="margin-bottom:16px"><h1>Simulado: ${ok} de ${v.ids.length}</h1>
     <p class="muted" style="margin:6px 0 0">${nota>=8?"Muito bem! Falta pouco para a prova.":nota>=6?"Bom caminho. Revise as que errou e refaça outro simulado.":"Normal errar agora. Veja as resoluções e tente de novo amanhã."}</p>
     <div class="actions"><button class="btn pri" id="again">Novo simulado</button><button class="btn" id="rv">Revisar as que errei</button></div></div>
-  <div class="res">${v.ids.map(id=>{const q=byId(id),r=v.res[id];const good=r&&r.ok;return`<div class="it"><span class="mk ${good?"ok":"bad"}">${good?"✓":"✗"}</span><b>${qlabel(q)}</b><span class="muted">Você: ${esc(r?r.typed||"(em branco)":"(em branco)")}</span>${good?"":`<span>Certo: <b>${fmt((v.open.includes(id)?q.oa:q.ans).show)}</b></span>`}</div>`;}).join("")}</div>`;
+  <div class="res erros">${v.ids.map(id=>{const q0=byId(id),aberta=(v.open||[]).includes(id),q=aberta&&q0.oa?asOpen(q0):q0,r=v.res[id],good=r&&r.ok,typed=r?r.typed:"";
+    const voce=!typed?"(em branco)":q.ans.t==="tf"?(typed==="C"?"Certo":"Errado"):q.ans.t==="mc"&&q.opts?(()=>{const o=q.opts.find(x=>x.k===typed);return typed+(o?") "+o.t:"");})():typed;
+    return `<div class="it big ${good?"":"errou"}"><div class="it-h"><span class="mk ${good?"ok":"bad"}">${good?"✓":"✗"}</span><b>${qlabel(q0)}</b></div>
+      <div class="it-q">${fmt(q.text)}${q.expr?`<div class="expr" style="margin-top:6px">${fmt(q.expr)}</div>`:""}</div>
+      <div class="it-r">Você: <b>${q.ans.t==="mc"?fmt(voce):esc(voce)}</b>${good?"":` · Certo: <b>${fmt(q.ans.show)}</b>`}</div>
+      ${good?"":`<div class="porque"><b>Por que errou:</b> ${diagErro(q,typed,aberta)}</div>
+      <div class="como"><b>Como resolver:</b><ol>${(q.steps||[]).map(x=>"<li>"+fmt(x)+"</li>").join("")}</ol></div>`}</div>`;}).join("")}</div>`;
   app.querySelector("#b").onclick=()=>go({name:"home"});
   app.querySelector("#again").onclick=()=>startSim(v.g);
   const wrong=v.ids.filter(id=>!(v.res[id]&&v.res[id].ok));
@@ -1822,6 +1876,7 @@ const EN_TEMAS={
   e6:{name:"Leitura de textos",cap:"Textos",ic:ico("book",36),cor:"azul"},
   e7:{name:"Desafio final",cap:"Tudo junto",ic:ico("trophy",36),cor:"coral"}
 };
+const EN_EX={e1:"Ana's bag",e2:"she plays",e3:"doesn't",e4:"Where…?",e5:"always",e6:"Texto",e7:"Tudo"};
 const EN_PREREQ={e3:"e2",e4:"e3",e5:"e4",e6:"e2",e7:"e5"};
 const EN_ALVO=5, EN_PROVA=new Date(2026,11,2);
 const enGet=t=>(S.en&&S.en[t])||{};
@@ -2083,6 +2138,7 @@ const EN_LICOES={
 
 /* ---- telas ---- */
 const EN_ELOGIOS=["Great job!","Awesome!","Perfect!","Well done!","Muito bem!","Mandou bem!"];
+function iniciarTreinoEn(t){if(t==="e6")EN_TEXTO=null;go({name:"enq",t,ids:[newEn(t)],i:0,livre:true});}
 function iniciarMissaoEn(t){if(t==="e6")EN_TEXTO=null;go({name:"enq",t,ids:[newEn(t)],i:0,mis:{t,n:0,ok:0,xp:0}});}
 function abrirTemaEn(t){if(!enLiberado(t)){aviso("Para abrir esta fase, complete primeiro “"+EN_TEMAS[EN_PREREQ[t]].name+"” (acerte "+EN_ALVO+").");return;}
   if(!enGet(t).viu)go({name:"enlicao",t});else iniciarMissaoEn(t);}
@@ -2141,6 +2197,8 @@ function homeEn(){
     <div class="st"><small>Fases</small><b>${comp}<span>/${ts.length}</span></b><em>completas</em></div>
   </div>
   <div class="cta"><button class="btn pri big" id="missao">${ico("play",18)} ${enGet(prox).viu?"Missão":"Aprender"}: ${EN_TEMAS[prox].name}</button><button class="btn big" id="simen">${ico("note",22)} Simulado de Inglês</button></div>
+  <h2 class="sec">Treino sem fim de Inglês<span class="muted sub">escolha o assunto · os exercícios nunca acabam</span></h2>
+  <div class="lv-grid">${Object.keys(EN_TEMAS).map(t=>{const T=EN_TEMAS[t],g=enGet(t);return`<button class="lv-card c-${T.cor}" data-lve="${t}"><span class="lv-ex">${esc(EN_EX[t])}</span><b>${T.name}</b><small>${g.n?`${g.n} feitas · ${g.ok||0} certas`:T.cap}</small><span class="lv-go">${ico("play",16)} Treinar</span></button>`;}).join("")}</div>
   <h2 class="sec">Trilha de Inglês<span class="muted sub">antes de cada fase tem uma lição rapidinha</span></h2>
   <div class="trilha">${ts.map((t,i)=>noEn(t,i,prox)).join("")}</div>`;
   bindTheme(app);
@@ -2149,6 +2207,7 @@ function homeEn(){
   app.querySelector("#som").onclick=()=>{SOM=!SOM;try{localStorage.setItem("alg6:som",SOM?"1":"0");}catch(e){}render();};
   app.querySelector("#missao").onclick=()=>abrirTemaEn(prox);
   app.querySelector("#simen").onclick=iniciarSimEn;
+  app.querySelectorAll("[data-lve]").forEach(b=>b.onclick=()=>iniciarTreinoEn(b.dataset.lve));
   app.querySelectorAll("[data-en]").forEach(b=>b.onclick=()=>abrirTemaEn(b.dataset.en));
   app.querySelectorAll("[data-lic]").forEach(b=>b.onclick=e=>{e.stopPropagation();go({name:"enlicao",t:b.dataset.lic});});
 }
@@ -2204,7 +2263,7 @@ function questionEn(){
         <div class="row"><button class="btn pri" id="padler">${ico("sparkle",20)} Ler minha letra</button><button class="btn" id="paddesf">${ico("undo",20)} Desfazer</button><button class="btn ghost" id="padlimpa">Apagar</button></div></div>
       <div class="ansrow"><input id="ans" type="text" lang="en" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="ou digite aqui"></div>`;
   app.innerHTML=`
-  <div class="top">${btn("back","ghost",IC.left,v.sim?"Sair":"Trilha")}<span class="spacer"></span><span class="chip en">${v.sim?`Simulado · ${v.i+1} de ${v.ids.length}`:`${T.cap} · ${T.name}`}</span>${btn("next",v.sim?"pri":"",IC.right,v.sim&&v.i===v.ids.length-1?"Terminar":"Próxima")}</div>
+  <div class="top">${btn("back","ghost",IC.left,v.sim?"Sair":"Trilha")}<span class="spacer"></span><span class="chip en">${v.sim?`Simulado · ${v.i+1} de ${v.ids.length}`:`${T.cap} · ${T.name}`}</span>${v.livre?`<span class="chip lv">${enGet(q.t).ok||0} certas · sem fim</span>`:""}${btn("next",v.sim?"pri":"",IC.right,v.sim&&v.i===v.ids.length-1?"Terminar":"Próxima")}</div>
   ${v.sim?`<div class="mbar" aria-label="Simulado">${v.ids.map((id,k)=>`<i class="${v.res[id]?"on":""}${k===v.i?" cur":""}"></i>`).join("")}<span>Simulado de Inglês</span></div>`:""}
   ${v.mis?`<div class="mbar" aria-label="Missão">${Array.from({length:MISSAO_N},(_,k)=>`<i class="${k<v.mis.n?"on":""}${k===v.mis.n?" cur":""}"></i>`).join("")}<span>Missão · ${T.name}</span></div>`:""}
   <div class="enq">
@@ -2242,6 +2301,7 @@ function questionEn(){
     x.tries=(x.tries||0)+1;let unlock="";
     if(!x.counted){x.counted=1;const g=enG(q.t);g.n++;
       if(r.r==="ok"&&!x.seen){const antes=enCompleto(q.t);g.ok++;if(!antes&&enCompleto(q.t)){const lib=Object.keys(EN_PREREQ).filter(k=>EN_PREREQ[k]===q.t);unlock="Você completou "+T.name+(lib.length?" e liberou "+lib.map(k=>EN_TEMAS[k].name).join(" e "):"")+"!";}}
+      if(v.livre){const lv=app.querySelector(".chip.lv");if(lv)lv.textContent=(enGet(q.t).ok||0)+" certas · sem fim";}
       if(v.mis){v.mis.n++;if(r.r==="ok"&&!x.seen)v.mis.ok++;if(unlock)v.mis.unlock=unlock;
         app.querySelectorAll(".mbar i").forEach((e,k)=>{e.classList.toggle("on",k<v.mis.n);e.classList.toggle("cur",k===v.mis.n);});}}
     if(r.r==="ok"){let xp=0;
@@ -2278,9 +2338,12 @@ function iniciarSimEn(){
 function fimSimEn(){
   const v=view;let ok=0;
   const linhas=v.ids.map((id,k)=>{const q=EGEN[id],r=v.res[id],bom=!!(r&&r.ok);if(bom)ok++;
-    return `<div class="it"><span class="mk ${bom?"ok":"bad"}">${bom?"✓":"✕"}</span><div style="flex:1;min-width:0"><b>${k+1}. ${EN_TEMAS[q.t].name}</b>
-      <div class="muted" lang="en">${esc(q.sent||q.ins.replace(/<[^>]+>/g,""))}</div>
-      ${bom?"":`<div>Você: <i>${esc(r?r.val:"(em branco)")}</i> · Certo: <b lang="en">${esc(q.show)}</b></div>`}</div></div>`;}).join("");
+    const motivo=!bom&&r?(enCheck(q,r.val).msg||""):"";
+    return `<div class="it big ${bom?"":"errou"}"><div class="it-h"><span class="mk ${bom?"ok":"bad"}">${bom?"✓":"✕"}</span><b>${k+1}. ${EN_TEMAS[q.t].name}</b></div>
+      ${q.texto?`<div class="it-q muted" lang="en" style="font-size:15px">${esc(q.texto)}</div>`:""}
+      <div class="it-q"><span class="muted">${q.ins}</span><div lang="en" style="font:700 22px var(--f-display);margin-top:4px">${esc(q.sent||"")}</div>${q.pt?`<div class="en-pt">${esc(q.pt)}</div>`:""}</div>
+      ${bom?"":`<div class="it-r">Você: <b lang="en">${esc(r&&r.val?r.val:"(em branco)")}</b> · Certo: <b lang="en">${esc(q.show)}</b></div>
+      <div class="porque"><b>Por que errou:</b> ${r&&r.val?(motivo?esc(motivo)+"<br>":"")+q.exp:"Você deixou em branco. Releia a lição abaixo e tente responder, mesmo sem ter certeza."}</div>`}</div>`;}).join("");
   if(!v.pago){v.pago=1;v.ids.forEach(id=>{const r=v.res[id];if(r&&r.ok){hojeConta().n++;ganharXP(5);}});checarMeta();save();}
   const fracos=[...new Set(v.ids.filter(id=>!(v.res[id]&&v.res[id].ok)).map(id=>EGEN[id].t))];
   app.innerHTML=`<div class="fim">
@@ -2288,7 +2351,7 @@ function fimSimEn(){
     <h1>Simulado: ${ok} de ${v.ids.length}</h1>
     <p class="muted" style="font-weight:700;margin:6px 0 0">${ok>=8?"Muito bem! Você está pronta para a prova.":ok>=6?"Bom caminho! Revise os temas abaixo.":"Normal errar agora. Revise as lições e tente de novo."} <span class="xp">+${ok*5} XP</span></p>
     ${fracos.length?`<div class="fb info" style="margin-top:14px;text-align:left"><b>Para revisar:</b><div class="row" style="margin-top:6px">${fracos.map(t=>`<button class="no-lic" data-lic="${t}">${ico("book",15)} ${EN_TEMAS[t].name}</button>`).join("")}</div></div>`:""}
-    <div class="res" style="text-align:left;margin-top:14px">${linhas}</div>
+    <div class="res erros" style="text-align:left;margin-top:14px">${linhas}</div>
     <div class="actions" style="justify-content:center;margin-top:18px"><button class="btn pri big" id="denovo">${ico("refresh",20)} Novo simulado</button><button class="btn big" id="trilha">Voltar à trilha</button></div></div>`;
   if(ok>=8){beep(true);setTimeout(()=>confete(app.querySelector(".fim-pi")),200);}
   app.querySelectorAll("[data-lic]").forEach(b=>b.onclick=()=>go({name:"enlicao",t:b.dataset.lic}));
