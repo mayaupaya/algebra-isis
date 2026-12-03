@@ -566,12 +566,16 @@ const GROUPS={
   trim:{title:"Recuperação trimestral",sub:"AV1 e AV2 do 3º trimestre · prova na quarta, 2/12",curto:"quarta, 2/12",exam:new Date(2026,11,2),last:new Date(2026,11,2,23,59)},
   anual:{title:"Recuperação anual",sub:"Lista de revisão · prova de Álgebra prevista para 10/12",curto:"prevista 10/12",exam:new Date(2026,11,10),last:new Date(2026,11,9,23,59)}
 };
-/* guarda-roupa do Pi: uma roupinha nova a cada nível */
+/* guarda-roupa do Pi: uma roupinha nova a cada fase concluída */
 const ROUPAS=[
-  {id:"festa",nome:"Chapéu de festa",nivel:2},{id:"bone",nome:"Boné",nivel:3},{id:"fone",nome:"Fone de ouvido",nivel:4},
-  {id:"coroa",nome:"Coroa",nivel:5},{id:"gorro",nome:"Gorro",nivel:6},{id:"chef",nome:"Chapéu de chef",nivel:7}
+  {id:"festa",nome:"Chapéu de festa",fases:1},{id:"bone",nome:"Boné",fases:3},{id:"fone",nome:"Fone de ouvido",fases:5},
+  {id:"coroa",nome:"Coroa",fases:8},{id:"gorro",nome:"Gorro",fases:11},{id:"chef",nome:"Chapéu de chef",fases:15}
 ];
-function piRoupaAtual(){try{const r=ROUPAS.find(x=>x.id===S.piRoupa);return r&&nivelXP().n>=r.nivel?r.id:null;}catch(e){return null;}}
+function piRoupaAtual(){try{const r=ROUPAS.find(x=>x.id===S.piRoupa);return r&&fasesFeitas()>=r.fases?r.id:null;}catch(e){return null;}}
+function fasesFeitas(){return TRILHA.filter(completo).length+Object.keys(EN_TEMAS).filter(enCompleto).length;}
+function checarRoupa(){const n=fasesFeitas(),d=S.piDadas||(S.piDadas=[]);const novas=ROUPAS.filter(r=>n>=r.fases&&!d.includes(r.id));
+  if(!novas.length)return;novas.forEach(r=>{d.push(r.id);S.piNovas=(S.piNovas||[]).concat(r.id);});const u=novas[novas.length-1];S.piRoupa=u.id;save();
+  setTimeout(()=>aviso("Fase concluída! O Pi ganhou uma roupinha: "+u.nome+". Veja no guarda-roupa."),1500);}
 function roupaSVG(id){
   const g=c=>`<g class="pi-roupa">${c}</g>`;
   if(id==="festa")return g(`<g transform="rotate(8 66 22)"><ellipse cx="66" cy="22" rx="17" ry="3.8" fill="#ff9d82"/><path d="M50 22L67 -16L82 22Z" fill="#ff7a59"/><path d="M54.5 12L78.1 12L80 17L52.2 17Z" fill="#4d9bff"/><path d="M59 2L73.8 2L75.6 7L56.7 7Z" fill="#4d9bff"/><circle cx="67" cy="-17" r="5" fill="#ffd66b"/></g>`);
@@ -1192,9 +1196,7 @@ const xpTotal=()=>S.xp||0;
 const nivelXP=()=>{const x=xpTotal();return{n:1+Math.floor(x/100),resto:x%100};};
 function sequencia(){const s=S.streak;if(!s)return 0;const ontem=new Date(Date.now()-864e5).toDateString();return s.last===today()||s.last===ontem?s.n:0;}
 function ganharXP(v){const antes=nivelXP().n;S.xp=(S.xp||0)+v;const dep=nivelXP().n;
-  if(dep>antes){const novo=ROUPAS.find(r=>r.nivel===dep);
-    if(novo){S.piRoupa=novo.id;S.piNovas=(S.piNovas||[]).concat(novo.id);}
-    setTimeout(()=>aviso("Nível "+dep+"!"+(novo?" O Pi ganhou uma roupinha: "+novo.nome+". Veja no guarda-roupa.":"")),1300);}}
+  if(dep>antes)setTimeout(()=>aviso("Nível "+dep+"!"),1300);}
 function checarMeta(){const d=hojeConta();if(d.n>=META&&!(S.streak&&S.streak.last===today())){const ontem=new Date(Date.now()-864e5).toDateString();
   S.streak={n:(S.streak&&S.streak.last===ontem?S.streak.n:0)+1,last:today()};ganharXP(20);
   setTimeout(()=>aviso("Meta do dia batida! Sequência de "+S.streak.n+(S.streak.n===1?" dia":" dias")+". +20 XP"),900);}}
@@ -1215,7 +1217,7 @@ function noTrilha(t,i,prox){
 function fimMissao(){
   const v=view,m=v.mis||{n:0,ok:0,xp:0},t=v.t,T=THEMES[t]||{name:""};
   const est=m.ok>=5?3:m.ok>=4?2:m.ok>=3?1:0;
-  S.g=S.g||{};const g=S.g[t]||(S.g[t]={n:0,ok:0,streak:0,miss:0,lvl:1});g.stars=Math.max(g.stars||0,est);g.missoes=(g.missoes||0)+1;save();
+  S.g=S.g||{};const g=S.g[t]||(S.g[t]={n:0,ok:0,streak:0,miss:0,lvl:1});g.stars=Math.max(g.stars||0,est);g.missoes=(g.missoes||0)+1;save();checarRoupa();
   const pose=est>=2?"festa":est===1?"feliz":"normal";
   const titulo=est===3?"Perfeito!":est===2?"Mandou bem!":"Missão completa!";
   const frase=est===3?"Acertou todas de primeira!":est>=1?"Cada missão deixa você mais afiada.":"Errar faz parte. Na próxima você vai melhor!";
@@ -1319,7 +1321,7 @@ function check(q,raw){
    ============================================================ */
 /* começo do zero (uma vez por versão): apaga progresso, rabiscos e instruções vistas; o tema fica */
 try{if(localStorage.getItem("alg6:reset")!=="2"){Object.keys(localStorage).filter(k=>k.startsWith("alg6:")&&k!=="alg6:theme"&&k!=="alg6:reset").forEach(k=>localStorage.removeItem(k));localStorage.setItem("alg6:reset","2");}}catch(e){}
-const VERSAO="v58";
+const VERSAO="v59";
 /* celular: sem caderno digital (conta no caderno de papel), coluna única e barra de navegação embaixo */
 const MOBILE=(()=>{try{return /[?&]mobile=1/.test(location.search)||Math.min(screen.width||999,screen.height||999)<600;}catch(e){return false;}})();
 try{if(MOBILE)document.documentElement.classList.add("mobile");}catch(e){}
@@ -2307,9 +2309,9 @@ function materias(){
     <button class="mat mat-en" id="m-en"><span class="mat-badge">${ico("target",16)} Foco</span><span class="mat-ic">Aa</span><b>Inglês</b><small>${enC} de ${Object.keys(EN_TEMAS).length} fases · ${provaPassou(EN_PROVA)?"continue treinando":"prova quarta, 2/12"}</small></button>
     <button class="mat mat-alg" id="m-alg"><span class="mat-ic">±</span><b>Álgebra</b><small>${algC} de ${TRILHA.length} fases${MOSTRAR_ANUAL&&activeGrp()==="anual"?" · recuperação anual 10/12":""}</small></button>
   </div>
-  <h2 class="sec">Guarda-roupa do Pi<span class="muted sub">uma roupinha nova a cada nível</span></h2>
-  <div class="roupas">${[{id:"",nome:"Sem roupa",nivel:1},...ROUPAS].map(r=>{const lock=nv.n<r.nivel,sel=(S.piRoupa||"")===r.id&&!lock,novo=(S.piNovas||[]).includes(r.id);
-    return `<button class="roupa${sel?" sel":""}${lock?" lock":""}" data-roupa="${r.id}" aria-label="${r.nome}">${novo&&!lock?`<span class="roupa-novo">Novo</span>`:""}${piSVG(lock?"normal":"feliz",72,r.id||null)}${lock?`<span class="roupa-cad">${ico("lock",22)}</span>`:""}<b>${r.nome}</b><small>${lock?"Nível "+r.nivel:sel?"Vestido":"Vestir"}</small></button>`;}).join("")}</div>
+  <h2 class="sec">Guarda-roupa do Pi<span class="muted sub">uma roupinha nova a cada fase concluída</span></h2>
+  <div class="roupas">${[{id:"",nome:"Sem roupa",fases:0},...ROUPAS].map(r=>{const lock=fasesFeitas()<r.fases,sel=(S.piRoupa||"")===r.id&&!lock,novo=(S.piNovas||[]).includes(r.id);
+    return `<button class="roupa${sel?" sel":""}${lock?" lock":""}" data-roupa="${r.id}" aria-label="${r.nome}">${novo&&!lock?`<span class="roupa-novo">Novo</span>`:""}${piSVG(lock?"normal":"feliz",72,r.id||null)}${lock?`<span class="roupa-cad">${ico("lock",22)}</span>`:""}<b>${r.nome}</b><small>${lock?r.fases+(r.fases===1?" fase":" fases"):sel?"Vestido":"Vestir"}</small></button>`;}).join("")}</div>
   <p style="margin:22px 0 0"><button class="btn ghost" id="trocanome">Não é ${esc(NOME||"")}? Trocar o nome</button></p>
   <p class="muted diag" style="margin:12px 0 0;font-size:13px">${VERSAO} · progresso ${ARMAZENA?"sendo guardado neste iPad "+ico("check",13):"NÃO está sendo guardado "+ico("alert",13)}</p>`;
   bindTheme(app);
@@ -2317,7 +2319,7 @@ function materias(){
   app.querySelector("#m-alg").onclick=()=>go({name:"home"});
   app.querySelector("#trocanome").onclick=()=>go({name:"nome"});
   app.querySelectorAll("[data-roupa]").forEach(b=>b.onclick=()=>{const id=b.dataset.roupa,r=ROUPAS.find(x=>x.id===id);
-    if(r&&nivelXP().n<r.nivel){aviso("Chegue ao nível "+r.nivel+" para ganhar: "+r.nome+".");return;}
+    if(r&&fasesFeitas()<r.fases){aviso("Conclua "+r.fases+(r.fases===1?" fase":" fases")+" (Álgebra ou Inglês) para ganhar: "+r.nome+". Faltam "+(r.fases-fasesFeitas())+".");return;}
     S.piRoupa=id||null;S.piNovas=(S.piNovas||[]).filter(x=>x!==id);save();render();
     const sv=document.querySelector(".hh-pi svg.pi");if(sv){const n=piTroca(sv,pk(["apaixonado","estrelado","animado","feliz"]),2600);if(n)piMove(n,pk(["pula","gira","danca"]));}
     aviso(r?"O Pi está de "+r.nome+"!":"O Pi está sem roupa.");});
@@ -2515,7 +2517,7 @@ function fimSimEn(){
 }
 function fimMissaoEn(){
   const v=view,m=v.mis||{n:0,ok:0,xp:0},t=v.t,T=EN_TEMAS[t]||{name:""};
-  const est=m.ok>=5?3:m.ok>=4?2:m.ok>=3?1:0,g=enG(t);g.stars=Math.max(g.stars||0,est);g.missoes=(g.missoes||0)+1;save();
+  const est=m.ok>=5?3:m.ok>=4?2:m.ok>=3?1:0,g=enG(t);g.stars=Math.max(g.stars||0,est);g.missoes=(g.missoes||0)+1;save();checarRoupa();
   const titulo=est===3?"Perfect!":est===2?"Great job!":"Missão completa!";
   const frase=est===3?"Acertou todas de primeira!":est>=1?"Cada missão deixa seu inglês mais forte.":"Errar faz parte. Releia a lição e tente de novo!";
   app.innerHTML=`<div class="fim">
