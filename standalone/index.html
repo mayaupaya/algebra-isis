@@ -509,9 +509,10 @@ const CHAPTERS = {
   9:{grp:"anual",label:"Cap. 9",name:"Operações com Frações"},
   11:{grp:"anual",label:"Cap. 11",name:"Números Decimais e Porcentagem"}
 };
+const MOSTRAR_ANUAL=true; // false = esconde a recuperação anual de Álgebra (a build da aluna pode desligar)
 const GROUPS={
-  trim:{title:"Recuperação trimestral",sub:"AV1 e AV2 do 3º trimestre · prova na quarta, 2/12",exam:new Date(2026,11,2),last:new Date(2026,11,1,23,59)},
-  anual:{title:"Recuperação anual",sub:"Lista de revisão · prova de Álgebra prevista para 10/12",exam:new Date(2026,11,10),last:new Date(2026,11,9,23,59)}
+  trim:{title:"Recuperação trimestral",sub:"AV1 e AV2 do 3º trimestre · prova na quarta, 2/12",curto:"quarta, 2/12",exam:new Date(2026,11,2),last:new Date(2026,11,2,23,59)},
+  anual:{title:"Recuperação anual",sub:"Lista de revisão · prova de Álgebra prevista para 10/12",curto:"prevista 10/12",exam:new Date(2026,11,10),last:new Date(2026,11,9,23,59)}
 };
 /* ícones de linha no estilo do app (substituem os emojis) */
 const ICO={
@@ -1202,7 +1203,7 @@ function check(q,raw){
    ============================================================ */
 /* começo do zero (uma vez por versão): apaga progresso, rabiscos e instruções vistas; o tema fica */
 try{if(localStorage.getItem("alg6:reset")!=="2"){Object.keys(localStorage).filter(k=>k.startsWith("alg6:")&&k!=="alg6:theme"&&k!=="alg6:reset").forEach(k=>localStorage.removeItem(k));localStorage.setItem("alg6:reset","2");}}catch(e){}
-const VERSAO="v54";
+const VERSAO="v55";
 /* celular: sem caderno digital (conta no caderno de papel), coluna única e barra de navegação embaixo */
 const MOBILE=(()=>{try{return /[?&]mobile=1/.test(location.search)||Math.min(screen.width||999,screen.height||999)<600;}catch(e){return false;}})();
 try{if(MOBILE)document.documentElement.classList.add("mobile");}catch(e){}
@@ -1250,7 +1251,7 @@ function hojeConta(){S.day=S.day&&S.day.d===today()?S.day:{d:today(),n:0};return
 function aviso(txt){document.querySelectorAll(".aviso").forEach(e=>e.remove());const d=document.createElement("div");d.className="aviso";d.setAttribute("role","status");d.textContent=txt;document.body.appendChild(d);setTimeout(()=>d.remove(),3500);}
 function saudacao(){const h=new Date().getHours();return h<12?"Bom dia":h<18?"Boa tarde":"Boa noite";}
 const today=()=>new Date().toDateString();
-const activeGrp=()=>"trim"; // ela não ficou para a anual de Álgebra
+const activeGrp=()=>MOSTRAR_ANUAL&&NOW()>GROUPS.trim.last?"anual":"trim"; // depois da prova trimestral, o foco passa para a anual
 function chStats(c){const l=inCh(c);let g=0,b=0;l.forEach(q=>{const x=S.q[q.id];if(!x)return;if(mastered(q.id))g++;else if(x.s==="bad"||x.seen)b++;});return{total:l.length,g,b};}
 const EXAM=new Date(2026,11,10), LAST=new Date(2026,11,9,23,59);
 function daysTo(d){return Math.max(0,Math.ceil((d-new Date())/864e5));}
@@ -1440,7 +1441,7 @@ function home(){
   const left=gs.total-gs.done, dleft=Math.max(1,daysTo(G.last)), goal=Math.max(META,Math.ceil(left/dleft));
   const toReview=Q.filter(q=>{const x=S.q[q.id];return x&&(x.s==="bad"||x.seen);}).length;
   const dExam=daysTo(G.exam);
-  const order=["trim"];
+  const order=!MOSTRAR_ANUAL?["trim"]:ag==="trim"?["trim","anual"]:["anual","trim"];
   const hj=hojeConta().n, seq=sequencia(), nv=nivelXP(), prox=proximoTema();
   const fala=hj>=goal?"Meta batida! Você é demais!":hj>0?`Faltam ${goal-hj} pra meta de hoje!`:seq?`${seq} ${seq===1?"dia":"dias"} seguidos! Bora manter?`:"Vamos começar pequeno?";
   const pose=hj>=goal?"festa":hj>0?"feliz":"normal";
@@ -1455,7 +1456,7 @@ function home(){
   </header>
   <div class="stats">
     <div class="st st-meta">${ringSVG(Math.min(1,hj/goal))}<div><small>Meta de hoje</small><b>${Math.min(hj,goal)}<span>/${goal}</span></b><em>acertos</em></div></div>
-    <div class="st"><small>Prova</small><b>${dExam}</b><em>${dExam===1?"dia":"dias"} · ${esc(G.sub.split("·").pop().trim())}</em></div>
+    <div class="st"><small>Prova</small><b>${dExam}</b><em>${dExam===1?"dia":"dias"} · ${esc(G.curto)}</em></div>
     <div class="st"><small>Dominadas</small><b>${gs.done}<span>/${gs.total}</span></b><em>questões da lista</em></div>
   </div>
   <div class="cta">
@@ -1908,6 +1909,7 @@ const EN_TEMAS={
 const EN_EX={e1:"Ana's bag",e2:"she plays",e3:"doesn't",e4:"Where…?",e5:"always",e6:"Texto",e7:"Tudo"};
 const EN_PREREQ={e3:"e2",e4:"e3",e5:"e4",e6:"e2",e7:"e5"};
 const EN_ALVO=5, EN_PROVA=new Date(2026,11,2);
+const provaPassou=d=>Date.now()>d.getTime()+864e5;
 const enGet=t=>(S.en&&S.en[t])||{};
 const enG=t=>{S.en=S.en||{};return S.en[t]||(S.en[t]={n:0,ok:0,stars:0,viu:false,missoes:0});};
 const enCompleto=t=>(enGet(t).ok||0)>=EN_ALVO;
@@ -2186,8 +2188,8 @@ function materias(){
   </header>
   <h2 class="sec" style="margin-top:26px">Escolha a matéria</h2>
   <div class="materias">
-    <button class="mat mat-en" id="m-en"><span class="mat-badge">${ico("target",16)} Foco</span><span class="mat-ic">Aa</span><b>Inglês</b><small>${enC} de ${Object.keys(EN_TEMAS).length} fases · prova quarta, 2/12</small></button>
-    <button class="mat mat-alg" id="m-alg"><span class="mat-ic">±</span><b>Álgebra</b><small>${algC} de ${TRILHA.length} fases · prova quarta, 2/12</small></button>
+    <button class="mat mat-en" id="m-en"><span class="mat-badge">${ico("target",16)} Foco</span><span class="mat-ic">Aa</span><b>Inglês</b><small>${enC} de ${Object.keys(EN_TEMAS).length} fases · ${provaPassou(EN_PROVA)?"continue treinando":"prova quarta, 2/12"}</small></button>
+    <button class="mat mat-alg" id="m-alg"><span class="mat-ic">±</span><b>Álgebra</b><small>${algC} de ${TRILHA.length} fases${MOSTRAR_ANUAL&&activeGrp()==="anual"?" · recuperação anual 10/12":""}</small></button>
   </div>
   <p style="margin:22px 0 0"><button class="btn ghost" id="trocanome">Não é ${esc(NOME||"")}? Trocar o nome</button></p>
   <p class="muted diag" style="margin:12px 0 0;font-size:13px">${VERSAO} · progresso ${ARMAZENA?"sendo guardado neste iPad "+ico("check",13):"NÃO está sendo guardado "+ico("alert",13)}</p>`;
@@ -2222,7 +2224,7 @@ function homeEn(){
   </header>
   <div class="stats">
     <div class="st st-meta">${ringSVG(Math.min(1,hj/META))}<div><small>Meta de hoje</small><b>${Math.min(hj,META)}<span>/${META}</span></b><em>acertos</em></div></div>
-    <div class="st"><small>Prova de Inglês</small><b>${dExam}</b><em>${dExam===1?"dia":"dias"} · quarta, 2/12</em></div>
+    ${provaPassou(EN_PROVA)?`<div class="st"><small>Prova de Inglês</small><b>${ico("check",30)}</b><em>já passou · continue treinando</em></div>`:`<div class="st"><small>Prova de Inglês</small><b>${dExam}</b><em>${dExam===1?"dia":"dias"} · quarta, 2/12</em></div>`}
     <div class="st"><small>Fases</small><b>${comp}<span>/${ts.length}</span></b><em>completas</em></div>
   </div>
   <div class="cta"><button class="btn pri big" id="missao">${ico("play",18)} ${enGet(prox).viu?"Missão":"Aprender"}: ${EN_TEMAS[prox].name}</button><button class="btn big" id="simen">${ico("note",22)} Simulado de Inglês</button></div>
