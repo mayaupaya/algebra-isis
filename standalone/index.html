@@ -462,6 +462,16 @@ sup{font-size:.65em;line-height:0}
 .porque{background:var(--warn-bg);color:var(--ink);border-radius:14px;padding:10px 14px;margin-top:8px;line-height:1.5}
 .porque b:first-child{color:var(--bad)}
 .como{margin-top:8px;font-weight:600}.como b:first-child{color:var(--accent)}.como ol{margin:4px 0 0;padding-left:22px}.como li{margin:3px 0}
+/* guarda-roupa */
+.roupas{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
+.roupa{position:relative;border:3px solid var(--line);border-radius:22px;background:var(--card);padding:10px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:var(--sh);transition:transform .08s}
+.roupa:active{transform:translateY(3px)}
+.roupa .pi{margin-top:12px}.roupa b{font:800 15px/1.2 var(--f-display);margin-top:4px;text-align:center}.roupa small{color:var(--muted);font-weight:700}
+.roupa.sel{border-color:var(--accent);background:var(--accent-soft)}.roupa.sel small{color:var(--accent)}
+.roupa.lock .pi{filter:grayscale(1) opacity(.5)}.roupa.lock b{color:var(--muted)}
+.roupa-cad{position:absolute;top:34px;left:50%;transform:translateX(-50%);width:42px;height:42px;border-radius:50%;background:#cbbff5;color:#fff;display:flex;align-items:center;justify-content:center}
+.roupa-novo{position:absolute;top:-8px;right:-4px;background:var(--mark);color:#3a2f00;border-radius:99px;padding:2px 9px;font-weight:800;font-size:12px;z-index:2;animation:pl 1.1s ease-in-out infinite}
+.mobile .roupas{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mobile .roupa b{font-size:13px}
 .tabbar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;justify-content:space-around;gap:6px;background:linear-gradient(135deg,#7b5cff,#5b3fe0);border-radius:28px;padding:8px;box-shadow:0 10px 30px rgba(60,30,160,.35)}
 .tabbar button{flex:1;border:0;background:transparent;color:rgba(255,255,255,.75);border-radius:20px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:12px;min-height:56px}
 .tabbar button b{font:800 22px/24px var(--f-display);height:24px}
@@ -556,6 +566,22 @@ const GROUPS={
   trim:{title:"Recuperação trimestral",sub:"AV1 e AV2 do 3º trimestre · prova na quarta, 2/12",curto:"quarta, 2/12",exam:new Date(2026,11,2),last:new Date(2026,11,2,23,59)},
   anual:{title:"Recuperação anual",sub:"Lista de revisão · prova de Álgebra prevista para 10/12",curto:"prevista 10/12",exam:new Date(2026,11,10),last:new Date(2026,11,9,23,59)}
 };
+/* guarda-roupa do Pi: uma roupinha nova a cada nível */
+const ROUPAS=[
+  {id:"festa",nome:"Chapéu de festa",nivel:2},{id:"bone",nome:"Boné",nivel:3},{id:"fone",nome:"Fone de ouvido",nivel:4},
+  {id:"coroa",nome:"Coroa",nivel:5},{id:"gorro",nome:"Gorro",nivel:6},{id:"chef",nome:"Chapéu de chef",nivel:7}
+];
+function piRoupaAtual(){try{const r=ROUPAS.find(x=>x.id===S.piRoupa);return r&&nivelXP().n>=r.nivel?r.id:null;}catch(e){return null;}}
+function roupaSVG(id){
+  const g=c=>`<g class="pi-roupa">${c}</g>`;
+  if(id==="festa")return g(`<g transform="rotate(8 66 22)"><ellipse cx="66" cy="22" rx="17" ry="3.8" fill="#ff9d82"/><path d="M50 22L67 -16L82 22Z" fill="#ff7a59"/><path d="M54.5 12L78.1 12L80 17L52.2 17Z" fill="#4d9bff"/><path d="M59 2L73.8 2L75.6 7L56.7 7Z" fill="#4d9bff"/><circle cx="67" cy="-17" r="5" fill="#ffd66b"/></g>`);
+  if(id==="bone")return g(`<path d="M80 27Q104 24 111 33Q96 37 80 33Z" fill="#2f7ae0"/><path d="M37 31Q38 5 62 5Q86 5 88 31Z" fill="#4d9bff"/><ellipse cx="52" cy="14" rx="9" ry="4" fill="#fff" opacity=".28"/><path d="M62 5Q59 18 62 31" stroke="#2f7ae0" stroke-width="1.6" fill="none"/><circle cx="62" cy="5" r="3" fill="#2f7ae0"/>`);
+  if(id==="fone")return g(`<path d="M30 44Q27 3 62 3Q97 3 94 44" stroke="#3a2a8a" stroke-width="5.5" fill="none" stroke-linecap="round"/><rect x="20" y="36" width="15" height="25" rx="7.5" fill="#ff6b8b"/><rect x="24.5" y="40.5" width="6" height="16" rx="3" fill="#ffadc2"/><rect x="89" y="36" width="15" height="25" rx="7.5" fill="#ff6b8b"/><rect x="93.5" y="40.5" width="6" height="16" rx="3" fill="#ffadc2"/>`);
+  if(id==="coroa")return g(`<path d="M42 23L44 0L53 11L62 -4L71 11L80 0L82 23Z" fill="#ffc24b" stroke="#e09b16" stroke-width="2" stroke-linejoin="round"/><circle cx="53" cy="17" r="2.3" fill="#ff6b8b"/><circle cx="62" cy="17" r="2.7" fill="#4d9bff"/><circle cx="71" cy="17" r="2.3" fill="#4cbf5e"/><circle cx="44" cy="0" r="2.6" fill="#ffe08a"/><circle cx="62" cy="-4" r="2.8" fill="#ffe08a"/><circle cx="80" cy="0" r="2.6" fill="#ffe08a"/>`);
+  if(id==="gorro")return g(`<path d="M38 30Q38 3 62 3Q86 3 86 30Z" fill="#ff6b8b"/><rect x="35" y="25" width="54" height="9" rx="4.5" fill="#ff9eb5"/><path d="M43 25v9M50 25v9M57 25v9M64 25v9M71 25v9M78 25v9" stroke="#ff6b8b" stroke-width="1.5"/><circle cx="62" cy="1" r="7" fill="#fff" stroke="#ffe0e8" stroke-width="1.5"/>`);
+  if(id==="chef")return g(`<path d="M42 28V20Q33 18 34 9Q35 -2 48 -1Q54 -9 65 -5Q80 -7 84 5Q88 15 80 20V28Z" fill="#fff" stroke="#e6e0fa" stroke-width="1.8"/><rect x="41" y="24" width="40" height="8" rx="3" fill="#f3efff" stroke="#e6e0fa" stroke-width="1.8"/>`);
+  return "";
+}
 /* ícones de linha no estilo do app (substituem os emojis) */
 const ICO={
   lock:'<rect x="5" y="10.5" width="14" height="10" rx="3.2"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/><path d="M12 14.6v2"/>',
@@ -600,8 +626,8 @@ const IC={
 };
 const btn=(id,cls,ic,label,attr="")=>`<button class="btn ${cls}" id="${id}" aria-label="${label}" ${attr}><span class="ico">${ic}</span><span class="lb">${label}</span></button>`;
 /* Pi: mascote roxo desenhado em código. Poses: normal, feliz, festa, pensando, ops, dormindo */
-function piSVG(pose,size){
-  pose=pose||"normal";size=size||120;
+function piSVG(pose,size,roupa){
+  pose=pose||"normal";size=size||120;if(roupa===undefined)roupa=piRoupaAtual();
   const B="#b7a3f7",BD="#9f86ef",F="#fff6e6",K="#211a3a",R="#ff6b8b";
   const olho=(x,y,rx,ry)=>{rx=rx||5.5;ry=ry||7.5;return `<g class="pi-eye" style="transform-origin:${x}px ${y}px"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${K}"/><circle cx="${x+1.8}" cy="${y-2.8}" r="1.8" fill="#fff"/></g>`;};
   const feliz=(x,y)=>`<path d="M${x-6} ${y+2}Q${x} ${y-6} ${x+6} ${y+2}" stroke="${K}" stroke-width="3.6" fill="none" stroke-linecap="round"/>`;
@@ -639,7 +665,7 @@ function piSVG(pose,size){
   const corpo=`<path d="M20 56C20 32 38 16 60 16S100 32 100 56V104C100 111 95 116 88 116H74C69 116 66 112 66 107V102H54V107C54 112 51 116 46 116H32C25 116 20 111 20 104Z" fill="${B}"/>`;
   const amassa=pose==="dormindo"?' transform="translate(0 22) scale(1 .82)"':"";
   const parado=(pose==="dormindo"||pose==="festa")?"":"";
-  return `<svg class="pi pi-${pose}${cls}" width="${size}" height="${Math.round(size*140/126)}" viewBox="-2 -10 126 140" style="overflow:visible" aria-hidden="true"><ellipse class="pi-sombra" cx="60" cy="124" rx="34" ry="5" fill="rgba(70,50,160,.14)"/><g${amassa}><g class="pi-all"><g class="pi-ant" style="transform-origin:44px 22px"><path d="M44 22Q40 12 35 8" stroke="${B}" stroke-width="5" fill="none" stroke-linecap="round"/><circle class="pi-luz" cx="34" cy="7" r="12" fill="#ffd66b" opacity=".38"/><circle cx="34" cy="7" r="6.6" fill="#ffd66b"/><ellipse cx="32" cy="5" rx="2.2" ry="1.5" fill="#fff" opacity=".75"/></g>${corpo}<ellipse cx="40" cy="32" rx="11" ry="6" fill="#fff" opacity=".3"/><ellipse cx="62" cy="58" rx="30" ry="23" fill="${F}"/>${eyes}${mouth}${armL}${armR}</g></g>${extra}</svg>`;
+  return `<svg class="pi pi-${pose}${cls}" width="${size}" height="${Math.round(size*140/126)}" viewBox="-2 -10 126 140" style="overflow:visible" aria-hidden="true"><ellipse class="pi-sombra" cx="60" cy="124" rx="34" ry="5" fill="rgba(70,50,160,.14)"/><g${amassa}><g class="pi-all"><g class="pi-ant" style="transform-origin:44px 22px"><path d="M44 22Q40 12 35 8" stroke="${B}" stroke-width="5" fill="none" stroke-linecap="round"/><circle class="pi-luz" cx="34" cy="7" r="12" fill="#ffd66b" opacity=".38"/><circle cx="34" cy="7" r="6.6" fill="#ffd66b"/><ellipse cx="32" cy="5" rx="2.2" ry="1.5" fill="#fff" opacity=".75"/></g>${corpo}<ellipse cx="40" cy="32" rx="11" ry="6" fill="#fff" opacity=".3"/><ellipse cx="62" cy="58" rx="30" ry="23" fill="${F}"/>${eyes}${mouth}${armL}${armR}${roupa?roupaSVG(roupa):""}</g></g>${extra}</svg>`;
 }
 /* reações do Pi: toque, comemorações e cochilo */
 const PI_REACOES=["surpreso","apaixonado","piscada","festa","feliz","estrelado","animado","envergonhado"];
@@ -1165,7 +1191,10 @@ const TEMA_COR={t1:"roxo",t2:"azul",t3:"verde",t4:"amarelo",t5:"coral",t6:"roxo"
 const xpTotal=()=>S.xp||0;
 const nivelXP=()=>{const x=xpTotal();return{n:1+Math.floor(x/100),resto:x%100};};
 function sequencia(){const s=S.streak;if(!s)return 0;const ontem=new Date(Date.now()-864e5).toDateString();return s.last===today()||s.last===ontem?s.n:0;}
-function ganharXP(v){S.xp=(S.xp||0)+v;}
+function ganharXP(v){const antes=nivelXP().n;S.xp=(S.xp||0)+v;const dep=nivelXP().n;
+  if(dep>antes){const novo=ROUPAS.find(r=>r.nivel===dep);
+    if(novo){S.piRoupa=novo.id;S.piNovas=(S.piNovas||[]).concat(novo.id);}
+    setTimeout(()=>aviso("Nível "+dep+"!"+(novo?" O Pi ganhou uma roupinha: "+novo.nome+". Veja no guarda-roupa.":"")),1300);}}
 function checarMeta(){const d=hojeConta();if(d.n>=META&&!(S.streak&&S.streak.last===today())){const ontem=new Date(Date.now()-864e5).toDateString();
   S.streak={n:(S.streak&&S.streak.last===ontem?S.streak.n:0)+1,last:today()};ganharXP(20);
   setTimeout(()=>aviso("Meta do dia batida! Sequência de "+S.streak.n+(S.streak.n===1?" dia":" dias")+". +20 XP"),900);}}
@@ -1290,7 +1319,7 @@ function check(q,raw){
    ============================================================ */
 /* começo do zero (uma vez por versão): apaga progresso, rabiscos e instruções vistas; o tema fica */
 try{if(localStorage.getItem("alg6:reset")!=="2"){Object.keys(localStorage).filter(k=>k.startsWith("alg6:")&&k!=="alg6:theme"&&k!=="alg6:reset").forEach(k=>localStorage.removeItem(k));localStorage.setItem("alg6:reset","2");}}catch(e){}
-const VERSAO="v57";
+const VERSAO="v58";
 /* celular: sem caderno digital (conta no caderno de papel), coluna única e barra de navegação embaixo */
 const MOBILE=(()=>{try{return /[?&]mobile=1/.test(location.search)||Math.min(screen.width||999,screen.height||999)<600;}catch(e){return false;}})();
 try{if(MOBILE)document.documentElement.classList.add("mobile");}catch(e){}
@@ -2278,12 +2307,20 @@ function materias(){
     <button class="mat mat-en" id="m-en"><span class="mat-badge">${ico("target",16)} Foco</span><span class="mat-ic">Aa</span><b>Inglês</b><small>${enC} de ${Object.keys(EN_TEMAS).length} fases · ${provaPassou(EN_PROVA)?"continue treinando":"prova quarta, 2/12"}</small></button>
     <button class="mat mat-alg" id="m-alg"><span class="mat-ic">±</span><b>Álgebra</b><small>${algC} de ${TRILHA.length} fases${MOSTRAR_ANUAL&&activeGrp()==="anual"?" · recuperação anual 10/12":""}</small></button>
   </div>
+  <h2 class="sec">Guarda-roupa do Pi<span class="muted sub">uma roupinha nova a cada nível</span></h2>
+  <div class="roupas">${[{id:"",nome:"Sem roupa",nivel:1},...ROUPAS].map(r=>{const lock=nv.n<r.nivel,sel=(S.piRoupa||"")===r.id&&!lock,novo=(S.piNovas||[]).includes(r.id);
+    return `<button class="roupa${sel?" sel":""}${lock?" lock":""}" data-roupa="${r.id}" aria-label="${r.nome}">${novo&&!lock?`<span class="roupa-novo">Novo</span>`:""}${piSVG(lock?"normal":"feliz",72,r.id||null)}${lock?`<span class="roupa-cad">${ico("lock",22)}</span>`:""}<b>${r.nome}</b><small>${lock?"Nível "+r.nivel:sel?"Vestido":"Vestir"}</small></button>`;}).join("")}</div>
   <p style="margin:22px 0 0"><button class="btn ghost" id="trocanome">Não é ${esc(NOME||"")}? Trocar o nome</button></p>
   <p class="muted diag" style="margin:12px 0 0;font-size:13px">${VERSAO} · progresso ${ARMAZENA?"sendo guardado neste iPad "+ico("check",13):"NÃO está sendo guardado "+ico("alert",13)}</p>`;
   bindTheme(app);
   app.querySelector("#som").onclick=()=>{SOM=!SOM;try{localStorage.setItem("alg6:som",SOM?"1":"0");}catch(e){}render();};
   app.querySelector("#m-alg").onclick=()=>go({name:"home"});
   app.querySelector("#trocanome").onclick=()=>go({name:"nome"});
+  app.querySelectorAll("[data-roupa]").forEach(b=>b.onclick=()=>{const id=b.dataset.roupa,r=ROUPAS.find(x=>x.id===id);
+    if(r&&nivelXP().n<r.nivel){aviso("Chegue ao nível "+r.nivel+" para ganhar: "+r.nome+".");return;}
+    S.piRoupa=id||null;S.piNovas=(S.piNovas||[]).filter(x=>x!==id);save();render();
+    const sv=document.querySelector(".hh-pi svg.pi");if(sv){const n=piTroca(sv,pk(["apaixonado","estrelado","animado","feliz"]),2600);if(n)piMove(n,pk(["pula","gira","danca"]));}
+    aviso(r?"O Pi está de "+r.nome+"!":"O Pi está sem roupa.");});
   app.querySelector("#m-en").onclick=()=>go({name:"en"});
 }
 
