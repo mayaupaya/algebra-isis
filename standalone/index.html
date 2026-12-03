@@ -247,6 +247,48 @@ sup{font-size:.65em;line-height:0}
 .hh-pi .pi,.no-pi .pi,.fim-pi .pi{animation:flutua 3.2s ease-in-out infinite}
 @keyframes flutua{50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.hh-pi .pi,.no-pi .pi,.fim-pi .pi{animation:none}}
+/* o Pi vivo: respira, pisca, mexe a antena, acena */
+.pi .pi-all{transform-origin:60px 116px;animation:piResp 3.4s ease-in-out infinite}
+@keyframes piResp{50%{transform:scale(1.02,.975)}}
+.pi .pi-eye{animation:piPisca 3.4s infinite}
+@keyframes piPisca{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.07)}}
+.pi .pi-luz{transform-box:fill-box;transform-origin:center;animation:piLuz 1.6s ease-in-out infinite}
+@keyframes piLuz{0%,100%{transform:scale(.7);opacity:.18}50%{transform:scale(1.25);opacity:.55}}
+.pi .pi-ant{animation:piAnt 2.6s ease-in-out infinite}
+@keyframes piAnt{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}
+.pi .pi-wave{animation:piAcena .6s ease-in-out infinite alternate}
+.pi .pi-wave2{animation:piAcena2 .6s ease-in-out .15s infinite alternate}
+@keyframes piAcena{from{transform:rotate(-10deg)}to{transform:rotate(16deg)}}
+@keyframes piAcena2{from{transform:rotate(10deg)}to{transform:rotate(-16deg)}}
+.pi .pi-heart{animation:piBate .85s ease-in-out infinite}
+@keyframes piBate{50%{transform:scale(1.22)}}
+.pi .pi-twinkle{transform-box:fill-box;transform-origin:center;animation:piBrilha 1.3s ease-in-out infinite}
+.pi .pi-twinkle.d2{animation-delay:.5s}
+@keyframes piBrilha{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.55);opacity:.5}}
+.pi .pi-float{animation:piBoia 2.2s ease-in-out infinite}.pi .pi-float.d2{animation-delay:.6s}.pi .pi-float.d3{animation-delay:1.1s}
+@keyframes piBoia{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.pi .pi-drop{animation:piGota 1.8s ease-in infinite}
+@keyframes piGota{0%{transform:translateY(-3px);opacity:0}25%{opacity:1}100%{transform:translateY(8px);opacity:0}}
+.pi .pi-wink{animation:piPiscada 2.2s ease-in-out infinite}
+@keyframes piPiscada{0%,60%,100%{transform:translateY(0)}70%{transform:translateY(-1.5px)}}
+.pi.pi-pula .pi-all{animation:piSusto .5s ease-out 1,piResp 3.4s ease-in-out .5s infinite}
+@keyframes piSusto{0%{transform:scale(1)}30%{transform:scale(1.07,.93)}60%{transform:translateY(-8px) scale(.97,1.04)}100%{transform:none}}
+/* movimentos com efeito de mola: passam do ponto e voltam */
+.pi.pi-m-pula{transform-origin:50% 92%;animation:piMPula .95s ease-out 1!important}
+.pi.pi-m-gira{transform-origin:50% 55%;animation:piMGira 1.05s ease-in-out 1!important}
+.pi.pi-m-balanca{transform-origin:50% 92%;animation:piMBalanca .95s ease-out 1!important}
+.pi.pi-m-amassa{transform-origin:50% 92%;animation:piMAmassa .75s ease-out 1!important}
+.pi.pi-m-danca{transform-origin:50% 92%;animation:piMDanca 1.9s ease-in-out 1!important}
+@keyframes piMPula{0%{transform:translateY(0) scale(1,1)}16%{transform:translateY(2px) scale(1.15,.8)}42%{transform:translateY(-34px) scale(.9,1.14)}68%{transform:translateY(0) scale(1.12,.86)}84%{transform:translateY(-7px) scale(.97,1.04)}100%{transform:translateY(0) scale(1,1)}}
+@keyframes piMGira{0%{transform:rotate(0) scale(1)}22%{transform:rotate(-18deg) scale(1.05)}68%{transform:rotate(376deg) scale(1.1)}84%{transform:rotate(355deg) scale(1.02)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes piMBalanca{0%{transform:rotate(0)}16%{transform:rotate(-13deg)}33%{transform:rotate(10deg)}50%{transform:rotate(-7deg)}66%{transform:rotate(4deg)}83%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
+@keyframes piMAmassa{0%{transform:scale(1)}25%{transform:scale(1.18,.72)}55%{transform:scale(.93,1.12)}80%{transform:scale(1.05,.96)}100%{transform:scale(1)}}
+@keyframes piMDanca{0%,100%{transform:translate(0,0) rotate(0) scale(1)}12%{transform:translate(-9px,-12px) rotate(-9deg)}25%{transform:translate(0,0) rotate(0) scale(1.08,.92)}38%{transform:translate(9px,-12px) rotate(9deg)}50%{transform:translate(0,0) rotate(0) scale(1.08,.92)}62%{transform:translate(-9px,-12px) rotate(-9deg)}75%{transform:translate(0,0) rotate(0) scale(1.08,.92)}88%{transform:translate(9px,-12px) rotate(9deg)}}
+.pi.pi-troca{animation:none}
+.pi-dormindo .pi-all{animation:piRespFundo 3.8s ease-in-out infinite}
+@keyframes piRespFundo{50%{transform:scale(1.035,.95)}}
+.hh-pi svg.pi,.boas-pi svg.pi,.fim-pi svg.pi,.no-pi svg.pi,.lic-pi svg.pi{cursor:pointer}
+@media (prefers-reduced-motion:reduce){.pi *,.pi{animation:none!important}}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:-36px 16px 18px;position:relative;z-index:2}
 .st{background:var(--card);border-radius:24px;padding:16px 14px;box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;min-height:120px}
 .st-meta{flex-direction:row;gap:12px;text-align:left}
@@ -560,23 +602,68 @@ const btn=(id,cls,ic,label,attr="")=>`<button class="btn ${cls}" id="${id}" aria
 /* Pi: mascote roxo desenhado em código. Poses: normal, feliz, festa, pensando, ops, dormindo */
 function piSVG(pose,size){
   pose=pose||"normal";size=size||120;
-  const B="#b7a3f7",BD="#9f86ef",F="#fff6e6",K="#211a3a";
-  const olho=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="5.5" ry="7.5" fill="${K}"/><circle cx="${x+1.8}" cy="${y-2.8}" r="1.8" fill="#fff"/>`;
-  const fechado=(x,y)=>`<path d="M${x-6} ${y+2}Q${x} ${y-6} ${x+6} ${y+2}" stroke="${K}" stroke-width="3.6" fill="none" stroke-linecap="round"/>`;
-  const dormido=(x,y)=>`<path d="M${x-6} ${y}Q${x} ${y+5} ${x+6} ${y}" stroke="${K}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`;
-  let eyes=olho(51,57)+olho(73,57),mouth="",extra="";
+  const B="#b7a3f7",BD="#9f86ef",F="#fff6e6",K="#211a3a",R="#ff6b8b";
+  const olho=(x,y,rx,ry)=>{rx=rx||5.5;ry=ry||7.5;return `<g class="pi-eye" style="transform-origin:${x}px ${y}px"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${K}"/><circle cx="${x+1.8}" cy="${y-2.8}" r="1.8" fill="#fff"/></g>`;};
+  const feliz=(x,y)=>`<path d="M${x-6} ${y+2}Q${x} ${y-6} ${x+6} ${y+2}" stroke="${K}" stroke-width="3.6" fill="none" stroke-linecap="round"/>`;
+  const dorme=(x,y)=>`<path d="M${x-6} ${y}Q${x} ${y+5} ${x+6} ${y}" stroke="${K}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`;
+  const coracao=(x,y)=>`<g class="pi-heart" style="transform-origin:${x}px ${y}px"><path d="M${x} ${y+7}C${x-10} ${y-1} ${x-6} ${y-10} ${x} ${y-4}C${x+6} ${y-10} ${x+10} ${y-1} ${x} ${y+7}Z" fill="${R}"/></g>`;
+  const sorriso=`<path d="M56 68Q62 74 68 68" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  const blush=`<ellipse cx="41" cy="67" rx="5.5" ry="3.2" fill="#ffadc2" opacity=".75"/><ellipse cx="83" cy="67" rx="5.5" ry="3.2" fill="#ffadc2" opacity=".75"/>`;
+  let eyes=olho(51,57)+olho(73,57),mouth=`<path d="M57 68Q62 72 67 68" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>`,extra="",cls="";
   let armL=`<ellipse cx="22" cy="80" rx="9" ry="13" fill="${BD}"/>`,armR=`<ellipse cx="98" cy="80" rx="9" ry="13" fill="${BD}"/>`;
-  if(pose==="feliz"||pose==="festa"){eyes=fechado(51,58)+fechado(73,58);mouth=`<path d="M56 68Q62 74 68 68" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-    armR=`<ellipse cx="101" cy="54" rx="9" ry="13" fill="${BD}" transform="rotate(35 101 54)"/>`;extra=`<path d="M109 32l5-7M114 40l8-3" stroke="${BD}" stroke-width="3.5" stroke-linecap="round"/>`;}
-  if(pose==="festa"){armL=`<ellipse cx="19" cy="54" rx="9" ry="13" fill="${BD}" transform="rotate(-35 19 54)"/>`;
-    extra=`<g fill="#ffc24b"><path d="M12 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M108 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g><circle cx="100" cy="40" r="3" fill="#ff6b5e"/><circle cx="22" cy="40" r="3" fill="#4cbf5e"/>`;}
-  if(pose==="pensando"){eyes=olho(55,53)+olho(77,53);mouth=`<path d="M58 69h8" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`;extra=`<circle cx="104" cy="26" r="4" fill="${BD}"/><circle cx="113" cy="13" r="6" fill="${BD}"/>`;}
-  if(pose==="ops"){mouth=`<ellipse cx="62" cy="70" rx="3.5" ry="3" fill="${K}"/>`;extra=`<path d="M43 45l9 3M81 45l-9 3" stroke="${K}" stroke-width="3" stroke-linecap="round"/><path d="M97 34q4 7 0 10q-4-3 0-10z" fill="#7cc4ff"/>`;}
-  if(pose==="dormindo"){eyes=dormido(51,60)+dormido(73,60);extra=`<text x="95" y="32" font-family="system-ui" font-weight="800" font-size="16" fill="${BD}">z</text><text x="106" y="20" font-family="system-ui" font-weight="800" font-size="12" fill="${BD}">z</text>`;}
+  const bracoD=`<g class="pi-wave" style="transform-origin:97px 68px"><ellipse cx="101" cy="54" rx="9" ry="13" fill="${BD}" transform="rotate(35 101 54)"/></g>`;
+  const bracoE=`<g class="pi-wave2" style="transform-origin:23px 68px"><ellipse cx="19" cy="54" rx="9" ry="13" fill="${BD}" transform="rotate(-35 19 54)"/></g>`;
+  if(pose==="feliz"){eyes=feliz(51,58)+feliz(73,58);mouth=sorriso;armR=bracoD;extra=blush+`<path class="pi-twinkle" d="M109 32l5-7M114 40l8-3" stroke="${BD}" stroke-width="3.5" stroke-linecap="round"/>`;}
+  if(pose==="festa"){eyes=feliz(51,58)+feliz(73,58);mouth=`<path d="M54 67Q62 77 70 67Z" fill="${K}"/>`;armR=bracoD;armL=bracoE;
+    extra=blush+`<g fill="#ffc24b"><path class="pi-twinkle" d="M12 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path class="pi-twinkle d2" d="M108 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g><circle class="pi-float" cx="100" cy="40" r="3" fill="#ff6b5e"/><circle class="pi-float d2" cx="22" cy="40" r="3" fill="#4cbf5e"/><circle class="pi-float d3" cx="6" cy="60" r="2.4" fill="#4d9bff"/>`;}
+  if(pose==="pensando"){eyes=olho(55,53)+olho(77,53);mouth=`<path d="M58 69h8" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`;extra=`<circle class="pi-float" cx="104" cy="26" r="4" fill="${BD}"/><circle class="pi-float d2" cx="113" cy="13" r="6" fill="${BD}"/>`;}
+  if(pose==="ops"){mouth=`<ellipse cx="62" cy="70" rx="3.5" ry="3" fill="${K}"/>`;extra=`<path d="M42 46l10 -5M82 46l-10 -5" stroke="${K}" stroke-width="3" stroke-linecap="round"/><path class="pi-drop" d="M97 34q4 7 0 10q-4-3 0-10z" fill="#7cc4ff"/>`;}
+  if(pose==="surpreso"){eyes=olho(51,56,6.8,9)+olho(73,56,6.8,9);mouth=`<ellipse cx="62" cy="71" rx="4.2" ry="5.2" fill="${K}"/>`;
+    extra=`<path d="M42 41q9-6 17 0M65 41q9-6 17 0" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/><path class="pi-twinkle" d="M104 24v-9M111 30l7-5M113 40h9" stroke="${BD}" stroke-width="3.5" stroke-linecap="round"/>`;cls=" pi-pula";}
+  if(pose==="apaixonado"){eyes=coracao(51,58)+coracao(73,58);mouth=sorriso;extra=blush+`<g class="pi-float" fill="${R}"><path d="M104 28c-4-7-12-1-6 5l6 5 6-5c6-6-2-12-6-5z" transform="scale(.8) translate(26 6)"/></g>`;armR=bracoD;}
+  if(pose==="piscada"){eyes=olho(51,57)+`<path class="pi-wink" d="M67 60Q73 53 79 60" stroke="${K}" stroke-width="3.8" fill="none" stroke-linecap="round"/>`;mouth=`<path d="M55 67Q62 76 69 67Z" fill="${K}"/><path d="M59 72q3 2 6 0" stroke="${R}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;armR=bracoD;extra=blush;}
+  if(pose==="triste"){eyes=olho(51,59,5.2,6.6)+olho(73,59,5.2,6.6);mouth=`<path d="M56 74Q62 67 68 74" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    extra=`<path d="M41 48l11 -4M83 48l-11 -4" stroke="${K}" stroke-width="3" stroke-linecap="round"/><path class="pi-drop" d="M40 70q4 7 0 10q-4-3 0-10z" fill="#7cc4ff"/>`;}
+  const estrela=(x,y)=>`<path class="pi-twinkle" d="M${x} ${y-9}l2.6 5.6 6 .8-4.4 4.1 1.1 6-5.3-3-5.3 3 1.1-6-4.4-4.1 6-.8z" fill="#ffc24b"/>`;
+  if(pose==="estrelado"){eyes=estrela(51,57)+estrela(73,57);mouth=`<path d="M54 67Q62 77 70 67Z" fill="${K}"/>`;extra=blush+`<path class="pi-twinkle d2" d="M108 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffc24b"/>`;armR=bracoD;}
+  if(pose==="confuso"){eyes=olho(51,56,6,8)+olho(73,58,3.6,4.6);mouth=`<path d="M55 70q3.5-4 7 0t7 0" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    extra=`<text class="pi-float" x="98" y="30" font-family="Baloo 2,system-ui" font-weight="800" font-size="24" fill="${BD}">?</text>`;}
+  if(pose==="desconfiado"){eyes=`<g class="pi-eye" style="transform-origin:51px 58px"><ellipse cx="54" cy="58" rx="5.5" ry="4" fill="${K}"/><circle cx="56" cy="57" r="1.4" fill="#fff"/></g><g class="pi-eye" style="transform-origin:73px 58px"><ellipse cx="76" cy="58" rx="5.5" ry="4" fill="${K}"/><circle cx="78" cy="57" r="1.4" fill="#fff"/></g>`;
+    mouth=`<path d="M56 70l12 -2" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`;extra=`<path d="M42 49h18M64 49h18" stroke="${K}" stroke-width="3.6" stroke-linecap="round"/>`;}
+  if(pose==="envergonhado"){eyes=`<path d="M45 52l11 6-11 6M79 52l-11 6 11 6" stroke="${K}" stroke-width="3.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    mouth=`<path d="M57 70q2.5-3 5 0t5 0" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>`;extra=`<ellipse cx="41" cy="67" rx="6.5" ry="4" fill="#ff8fb0" opacity=".85"/><ellipse cx="83" cy="67" rx="6.5" ry="4" fill="#ff8fb0" opacity=".85"/><path class="pi-drop" d="M99 36q4 7 0 10q-4-3 0-10z" fill="#7cc4ff"/>`;}
+  if(pose==="animado"){eyes=olho(51,56,6.6,8.6)+olho(73,56,6.6,8.6);mouth=`<path d="M53 66Q62 80 71 66Z" fill="${K}"/><path d="M58 72q4 3 8 0" stroke="${R}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;armR=bracoD;armL=bracoE;
+    extra=`<path class="pi-twinkle" d="M13 24v-8M6 30l-6-4M7 40h-8" stroke="${BD}" stroke-width="3.4" stroke-linecap="round"/><path class="pi-twinkle d2" d="M104 24v-8M112 30l6-4M115 40h8" stroke="${BD}" stroke-width="3.4" stroke-linecap="round"/>`;}
+  if(pose==="dormindo"){eyes=dorme(51,60)+dorme(73,60);mouth=`<path d="M58 69h8" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`;
+    extra=`<text class="pi-float" x="95" y="32" font-family="system-ui" font-weight="800" font-size="16" fill="${BD}">z</text><text class="pi-float d2" x="106" y="20" font-family="system-ui" font-weight="800" font-size="12" fill="${BD}">z</text>`;}
   const corpo=`<path d="M20 56C20 32 38 16 60 16S100 32 100 56V104C100 111 95 116 88 116H74C69 116 66 112 66 107V102H54V107C54 112 51 116 46 116H32C25 116 20 111 20 104Z" fill="${B}"/>`;
   const amassa=pose==="dormindo"?' transform="translate(0 22) scale(1 .82)"':"";
-  return `<svg class="pi pi-${pose}" width="${size}" height="${Math.round(size*132/126)}" viewBox="-2 -2 126 132" aria-hidden="true"><ellipse cx="60" cy="124" rx="34" ry="5" fill="rgba(70,50,160,.14)"/><g${amassa}><path d="M44 22Q40 12 35 8" stroke="${B}" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="34" cy="7" r="7" fill="${B}"/>${corpo}<ellipse cx="40" cy="32" rx="11" ry="6" fill="#fff" opacity=".3"/><ellipse cx="62" cy="58" rx="30" ry="23" fill="${F}"/>${eyes}${mouth}${armL}${armR}</g>${extra}</svg>`;
+  const parado=(pose==="dormindo"||pose==="festa")?"":"";
+  return `<svg class="pi pi-${pose}${cls}" width="${size}" height="${Math.round(size*140/126)}" viewBox="-2 -10 126 140" style="overflow:visible" aria-hidden="true"><ellipse class="pi-sombra" cx="60" cy="124" rx="34" ry="5" fill="rgba(70,50,160,.14)"/><g${amassa}><g class="pi-all"><g class="pi-ant" style="transform-origin:44px 22px"><path d="M44 22Q40 12 35 8" stroke="${B}" stroke-width="5" fill="none" stroke-linecap="round"/><circle class="pi-luz" cx="34" cy="7" r="12" fill="#ffd66b" opacity=".38"/><circle cx="34" cy="7" r="6.6" fill="#ffd66b"/><ellipse cx="32" cy="5" rx="2.2" ry="1.5" fill="#fff" opacity=".75"/></g>${corpo}<ellipse cx="40" cy="32" rx="11" ry="6" fill="#fff" opacity=".3"/><ellipse cx="62" cy="58" rx="30" ry="23" fill="${F}"/>${eyes}${mouth}${armL}${armR}</g></g>${extra}</svg>`;
 }
+/* reações do Pi: toque, comemorações e cochilo */
+const PI_REACOES=["surpreso","apaixonado","piscada","festa","feliz","estrelado","animado","envergonhado"];
+const PI_MOVS=["pula","gira","balanca","danca","amassa"];
+function piMove(el,m){if(!el||!el.classList)return;PI_MOVS.forEach(x=>el.classList.remove("pi-m-"+x));void el.getBoundingClientRect();el.classList.add("pi-m-"+m);
+  const fim=e=>{if(e.target!==el)return;el.classList.remove("pi-m-"+m);el.removeEventListener("animationend",fim);};el.addEventListener("animationend",fim);}
+function piTroca(svg,pose,volta){
+  if(!svg||!svg.isConnected)return;const tam=svg.getAttribute("width"),ant=(svg.getAttribute("class").match(/pi-(\w+)/)||[])[1]||"normal";
+  const t=document.createElement("div");t.innerHTML=piSVG(pose,+tam);const novo=t.firstChild;novo.classList.add("pi-troca");svg.replaceWith(novo);
+  if(volta)setTimeout(()=>{if(novo.isConnected){const t2=document.createElement("div");t2.innerHTML=piSVG(ant,+tam);novo.replaceWith(t2.firstChild);}},volta);
+  return novo;
+}
+document.addEventListener("click",e=>{const sv=e.target.closest&&e.target.closest(".hh-pi svg.pi,.boas-pi svg.pi,.fim-pi svg.pi,.no-pi svg.pi,.lic-pi svg.pi");if(!sv)return;
+  const atual=(sv.getAttribute("class").match(/pi-(\w+)/)||[])[1];const op=PI_REACOES.filter(x=>x!==atual);
+  const n=piTroca(sv,pk(op),2600);if(n){piMove(n,pk(PI_MOVS));if(typeof SOM!=="undefined"&&SOM)try{beep(true);}catch(_){}}});
+/* cochilo: depois de um tempo sem tocar, o Pi do cabeçalho dorme; ao tocar, ele acorda surpreso */
+(function(){let t=null,dorme=null;const tempo=70000;
+  const acorda=()=>{if(!dorme)return;const {sv,antes,bal,txt}=dorme;dorme=null;if(bal)bal.textContent=txt;
+    const n=piTroca(sv,"surpreso",1300);if(n)piMove(n,"pula");};
+  const reinicia=()=>{clearTimeout(t);t=setTimeout(()=>{const sv=document.querySelector(".hh-pi svg.pi");if(!sv||dorme)return;
+    const bal=document.querySelector(".hh-pi .bubble"),txt=bal?bal.textContent:"";
+    dorme={sv:piTroca(sv,"dormindo",0),bal,txt};if(bal)bal.textContent="Zzz… toque para me acordar";},tempo);};
+  document.addEventListener("pointerdown",()=>{if(dorme)acorda();reinicia();},true);reinicia();
+  setInterval(()=>{if(dorme||document.hidden)return;const sv=document.querySelector(".hh-pi svg.pi:not(.pi-dormindo),.boas-pi svg.pi");if(sv)piMove(sv,pk(["balanca","amassa","pula"]));},15000);})();
 const N=(v,show)=>({t:"num",v:[].concat(v),show});
 const F=(n,d)=>({t:"frac",n,d,show:n+"/"+d});
 const E=(v,show,need)=>({t:"expr",v,show,need});
@@ -1203,7 +1290,7 @@ function check(q,raw){
    ============================================================ */
 /* começo do zero (uma vez por versão): apaga progresso, rabiscos e instruções vistas; o tema fica */
 try{if(localStorage.getItem("alg6:reset")!=="2"){Object.keys(localStorage).filter(k=>k.startsWith("alg6:")&&k!=="alg6:theme"&&k!=="alg6:reset").forEach(k=>localStorage.removeItem(k));localStorage.setItem("alg6:reset","2");}}catch(e){}
-const VERSAO="v55";
+const VERSAO="v57";
 /* celular: sem caderno digital (conta no caderno de papel), coluna única e barra de navegação embaixo */
 const MOBILE=(()=>{try{return /[?&]mobile=1/.test(location.search)||Math.min(screen.width||999,screen.height||999)<600;}catch(e){return false;}})();
 try{if(MOBILE)document.documentElement.classList.add("mobile");}catch(e){}
@@ -1577,7 +1664,7 @@ function question(){
     fn.addEventListener("input",sync);fd.addEventListener("input",sync);
     fn.addEventListener("keydown",e=>{if(e.key==="Enter")fd.focus();});
     fd.addEventListener("keydown",e=>{if(e.key==="Enter")doCheck();});}
-  const show=(cls,html)=>{const p=cls==="ok"?piSVG("feliz",64):cls==="bad"?piSVG("ops",64):"";fb.innerHTML=`<div class="fb ${cls}${p?" withpi":""}">${p}<div>${html}</div></div>`;};
+  const show=(cls,html)=>{const p=cls==="ok"?piSVG(pk(["feliz","festa","apaixonado","piscada","estrelado","animado"]),64):cls==="bad"?piSVG(pk(["ops","triste","confuso"]),64):"";fb.innerHTML=`<div class="fb ${cls}${p?" withpi":""}">${p}<div>${html}</div></div>`;const sv=fb.querySelector("svg.pi");if(sv)piMove(sv,cls==="ok"?pk(["pula","amassa","danca"]):cls==="bad"?"balanca":"amassa");};
   const bk=app.querySelector("#back");let exitArmed=false;
   bk.onclick=()=>{
     if(!v.sim)return go(v.back||{name:"home"});
@@ -2305,7 +2392,7 @@ function questionEn(){
       <div id="fb" aria-live="polite"></div></div>
   </div>`;
   const fb=app.querySelector("#fb");
-  const show=(cls,html)=>{const p=cls==="ok"?piSVG("feliz",64):cls==="bad"?piSVG("ops",64):cls==="info"?piSVG("pensando",56):"";fb.innerHTML=`<div class="fb ${cls}${p?" withpi":""}">${p}<div>${html}</div></div>`;};
+  const show=(cls,html)=>{const p=cls==="ok"?piSVG(pk(["feliz","festa","apaixonado","piscada","estrelado","animado"]),64):cls==="bad"?piSVG(pk(["ops","triste","confuso"]),64):cls==="info"?piSVG("pensando",56):"";fb.innerHTML=`<div class="fb ${cls}${p?" withpi":""}">${p}<div>${html}</div></div>`;const sv=fb.querySelector("svg.pi");if(sv)piMove(sv,cls==="ok"?pk(["pula","amassa","danca"]):cls==="bad"?"balanca":"amassa");};
   let sel=null,pad=null;const inp=app.querySelector("#ans");
   app.querySelectorAll(".en-opts .opt").forEach(b=>b.onclick=()=>{sel=+b.dataset.i;app.querySelectorAll(".en-opts .opt").forEach(o=>{const on=o===b;o.classList.toggle("on",on);o.setAttribute("aria-checked",on);});});
   const tlans=app.querySelector("#tlans");
